@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理性比价，败给凑单｜2026双十一大学生消费融合特稿</title>
+<style>
+  :root{
+    --cream:#fff7ee;--card:#fffdf8;--ink:#4a3028;--body:#5b4036;--muted:#967e72;
+    --line:#f1d8c8;--red:#e85d4a;--pink:#f7b8b0;--yellow:#ffd98a;--green:#9dbf95;
+    --font-cute:"Yuanti SC","YouYuan","幼圆","ZCOOL KuaiLe","PingFang SC",sans-serif;
+    --font-read:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --font-ui:"Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);line-height:1.9;font-family:var(--font-ui);overflow-x:hidden;
+    background:
+      radial-gradient(circle at 8% 6%,rgba(255,225,219,.9),transparent 28%),
+      radial-gradient(circle at 92% 12%,rgba(255,240,204,.9),transparent 30%),
+      radial-gradient(circle at 18% 78%,rgba(227,241,223,.8),transparent 30%),
+      linear-gradient(180deg,#fff8ef,#fdeee0 50%,#fff7ee);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.85) 0 1.3px,transparent 2.3px),
+      radial-gradient(circle at 75% 65%,rgba(255,240,225,.65) 0 1px,transparent 2px),var(--noise);
+    background-size:24px 24px,30px 30px,180px 180px;mix-blend-mode:multiply;
+  }
+  body::after{
+    content:"";position:fixed;left:0;right:0;bottom:0;height:22px;z-index:40;pointer-events:none;
+    background:radial-gradient(circle at 12px 22px,#fffaf3 0 12px,#fbe4d7 13px 16px,transparent 17px) repeat-x;
+    background-size:30px 22px;
+  }
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .fur-edge{position:fixed;top:0;bottom:0;width:18px;z-index:19;pointer-events:none;
+    background:radial-gradient(circle at 0 50%,#fffaf3 0 13px,#fbe4d7 14px 17px,transparent 18px) repeat-y;background-size:18px 30px}
+  .fur-edge.left{left:0}.fur-edge.right{right:0;transform:scaleX(-1)}
+  .plush-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .pompom{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf8,#f7c8bb 60%,#e89b8d);
+    box-shadow:inset 0 0 12px rgba(255,255,255,.8),0 8px 16px rgba(146,95,70,.14);opacity:.7;animation:floatPom 7s ease-in-out infinite}
+  .pompom.p1{width:64px;height:64px;left:4%;top:18%}
+  .pompom.p2{width:42px;height:42px;right:6%;top:12%;background:radial-gradient(circle at 35% 30%,#fffef8,#ffe4ac 60%,#e9b75e);animation-delay:1.2s}
+  .pompom.p3{width:54px;height:54px;left:8%;bottom:10%;background:radial-gradient(circle at 35% 30%,#fffef8,#d8e8d2 60%,#a7c59e);animation-delay:2.1s}
+  @keyframes floatPom{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(10deg)}}
+
+  .hero{position:relative;z-index:1;overflow:hidden;padding:46px 0 58px;
+    background:linear-gradient(135deg,#ffe8dd,#fff1dc 42%,#ffe9e4 76%,#f6e3d2);
+    border-bottom:12px solid #fffaf3;box-shadow:0 10px 0 rgba(216,155,128,.22)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-cute);font-size:13px;
+    padding:7px 15px;border-radius:999px;background:#fffaf3;color:var(--red);font-weight:800;
+    box-shadow:0 4px 0 #f7c8bb;margin:0 0 16px}
+  .kicker::before{content:"🧸"}
+  .hero h1{font-family:var(--font-cute);font-size:clamp(34px,5.6vw,58px);line-height:1.16;margin:0 0 12px;
+    color:#8a3f34;text-shadow:0 3px 0 #fffaf3,0 8px 16px rgba(160,80,55,.16)}
+  .hero .sub{font-family:var(--font-cute);font-size:16px;color:#6f4e42;margin:0 0 18px;font-weight:600}
+  .tags{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}
+  .tag{font-family:var(--font-cute);font-size:12px;padding:7px 13px;border-radius:999px;background:#fffaf3;
+    color:#7a4b3c;font-weight:800;border:2px solid #fff;box-shadow:0 4px 0 rgba(232,160,130,.28)}
+  .hero-art{position:relative;isolation:isolate;min-height:340px;display:flex;align-items:center;justify-content:center}
+  .hero-art::before{content:"";position:absolute;inset:-18px;border-radius:52px;background:var(--noise),#fffaf3;
+    filter:url(#fluffy);z-index:-1;box-shadow:0 0 0 6px #fffdf8,0 0 0 11px rgba(247,200,187,.55),0 18px 0 rgba(224,170,145,.38),0 28px 46px rgba(146,95,70,.22)}
+  .hero-art::after{content:"";position:absolute;inset:-6px;border-radius:42px;border:3px dashed #e7b49c;pointer-events:none;z-index:4}
+  .hero-art img{position:relative;z-index:1;width:100%;height:auto;object-fit:cover;display:block;aspect-ratio:1/1;border-radius:34px}
+  .hero-art .fallback{padding:32px;text-align:center;font-family:var(--font-cute);color:#a45a45;position:relative;z-index:1}
+  .hero-art .tape{position:absolute;top:2px;left:-16px;z-index:5;padding:6px 16px;background:#fffaf3;font-family:var(--font-cute);font-size:12px;color:var(--red);font-weight:800;transform:rotate(-6deg);border:2px dashed #f7b8b0;border-radius:6px}
+
+  /* 毛毡按钮 */
+  .hero-links{display:flex;gap:14px;flex-wrap:wrap}
+  .plush-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:9px;
+    padding:9px 18px 9px 10px;border-radius:20px;font-family:var(--font-cute);font-size:14px;font-weight:900;color:#6a3a2f;
+    background-color:#fffaf3;background-image:var(--noise),linear-gradient(180deg,#fffaf3,#f9d9c8);
+    background-size:100px 100px,100% 100%;border:4px solid #fffaf3;
+    box-shadow:0 0 0 2px #f7c8bb,0 0 12px 6px rgba(255,250,243,.95),0 8px 0 #dfa38a,0 14px 22px rgba(146,95,70,.18),inset 0 2px 6px #fff;
+    transition:transform .18s ease,box-shadow .18s ease;cursor:pointer;text-decoration:none;user-select:none;transform-origin:50% 90%}
+  .plush-btn::after{content:"";position:absolute;inset:4px;border-radius:14px;border:2px dashed rgba(255,255,255,.95);pointer-events:none}
+  .plush-btn .felt-icon{width:46px;height:46px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease}
+  .plush-btn .felt-icon svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 4px rgba(146,95,70,.22))}
+  .plush-btn .spark{position:absolute;right:8px;top:4px;font-size:12px;opacity:0;transform:scale(.5);transition:.3s;pointer-events:none}
+  .plush-btn:hover{transform:translateY(-3px) scale(1.04) rotate(-1deg);text-decoration:none}
+  .plush-btn:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 2px #f7c8bb,0 2px 0 #dfa38a}
+  .plush-btn.is-pressing .felt-icon{animation:iconPress .5s ease forwards}
+  .plush-btn.is-played .felt-icon{animation:iconHappy .9s ease}
+  .plush-btn.is-played .spark{opacity:1;transform:scale(1) rotate(12deg)}
+  @keyframes iconPress{0%{transform:scale(1) rotate(0)}45%{transform:scale(.84) rotate(-10deg) translateY(2px)}100%{transform:scale(1.08) rotate(5deg)}}
+  @keyframes iconHappy{0%{transform:scale(1)}30%{transform:scale(1.18) rotate(-8deg) translateY(-4px)}60%{transform:scale(1.05) rotate(6deg)}100%{transform:scale(1)}}
+  .plush-btn.small{padding:7px 13px 7px 8px;font-size:12px;border-radius:16px;border-width:3px}
+  .plush-btn.small::after{inset:3px;border-radius:11px}
+  .plush-btn.small .felt-icon{width:34px;height:34px}
+
+  /* 板块标题按键 */
+  .nav{position:sticky;top:0;z-index:30;background:rgba(255,247,238,.95);backdrop-filter:blur(12px);
+    box-shadow:0 8px 0 #fffaf3,0 14px 0 rgba(247,200,187,.55),0 18px 24px rgba(146,95,70,.08)}
+  .nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:11px 20px}
+  .nav a{white-space:nowrap;font-family:var(--font-cute);font-size:14px;color:#7a5446;padding:7px 14px;border-radius:999px;font-weight:800}
+  .nav a:hover{background:#fffaf3;color:var(--red);box-shadow:0 3px 0 #f7c8bb;text-decoration:none}
+
+  .section{position:relative;z-index:1;padding:52px 0 10px}
+  .section h2{font-family:var(--font-cute);font-size:27px;margin:0 0 8px;color:#7a3f35;display:flex;align-items:center;gap:12px;text-shadow:0 2px 0 #fffaf3}
+  .section h2::before{content:none}
+  .section h2::after{content:"";width:78px;height:13px;border-radius:999px;background:repeating-linear-gradient(90deg,#f7c8bb 0 10px,#ffe4ac 10px 20px,#d6e3c8 20px 30px);filter:url(#fluffy-soft);margin-left:2px}
+  .sec-key{width:48px;height:48px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    background:var(--noise),linear-gradient(180deg,#fffaf3,#f8ddcf);border:3px solid #fff;
+    box-shadow:0 0 0 4px #fffaf3,0 5px 0 #e7bda8,inset 0 2px 5px #fff}
+  .sec-key svg{width:30px;height:30px;display:block;filter:drop-shadow(0 3px 3px rgba(146,95,70,.2))}
+  .section .desc{font-family:var(--font-ui);color:var(--muted);font-size:14px;margin:0 0 24px}
+
+  /* 毛绒卡片 */
+  .lead,.article,.media-card,.photo,.card{position:relative;isolation:isolate;background:transparent;border:none}
+  .lead::before,.article::before,.media-card::before,.photo::before,.card::before{content:"";position:absolute;z-index:-1;background:var(--noise),#fffdf8;filter:url(#fluffy)}
+  .lead::after,.article::after,.media-card::after,.photo::after,.card::after{content:"";position:absolute;inset:0;border:2px dashed #e8bca5;pointer-events:none;z-index:4;
+    background:
+      radial-gradient(circle at 0 0,#fffdf8 0 9px,#f9d8c8 10px 15px,transparent 16px) top left/30px 30px no-repeat,
+      radial-gradient(circle at 100% 0,#fffdf8 0 9px,#f9d8c8 10px 15px,transparent 16px) top right/30px 30px no-repeat,
+      radial-gradient(circle at 0 100%,#fffdf8 0 9px,#f9d8c8 10px 15px,transparent 16px) bottom left/30px 30px no-repeat,
+      radial-gradient(circle at 100% 100%,#fffdf8 0 9px,#f9d8c8 10px 15px,transparent 16px) bottom right/30px 30px no-repeat}
+  .lead{border-radius:32px;padding:24px 26px;font-family:var(--font-read);font-size:15.5px;color:var(--body);margin:36px 0 38px;line-height:1.95}
+  .lead::before{inset:-14px;border-radius:46px;box-shadow:0 0 0 4px #fffaf3,0 0 0 9px rgba(247,200,187,.45),0 13px 0 rgba(224,170,145,.30),0 20px 34px rgba(146,95,70,.16)}
+  .lead::after{border-radius:32px}
+  .lead .pin{position:absolute;top:-30px;left:24px;font-size:28px;z-index:5}
+  .lead strong{font-family:var(--font-cute);color:var(--red)}
+  .article{border-radius:32px;padding:32px 34px;margin:38px 0;transition:transform .25s ease}
+  .article::before{inset:-14px;border-radius:46px;box-shadow:0 0 0 4px #fffaf3,0 0 0 9px rgba(247,200,187,.42),0 13px 0 rgba(224,170,145,.28),0 20px 34px rgba(146,95,70,.15)}
+  .article::after{border-radius:32px}
+  .article:hover{transform:translateY(-3px)}
+  .article h3{font-family:var(--font-cute);font-size:20px;margin:0 0 14px;color:#8a3f34}
+  .article p{font-family:var(--font-read);font-size:15.5px;line-height:1.95;color:var(--body);margin:0 0 14px;text-align:justify}
+  .cite-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding:12px 14px;border-radius:20px;background:#f1f8f4;border:2px dashed #b9d5c4;box-shadow:0 5px 0 #dbe9df}
+  .cite-row .cite-text{font-family:var(--font-ui);font-size:13px;color:#4f7765}
+  .mini-player{display:inline-flex;align-items:center}
+  .mini-player audio{height:34px;max-width:230px}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 30px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 30px}
+  .media-card{border-radius:28px;transition:transform .25s ease}
+  .media-card:hover{transform:translateY(-5px) rotate(-.4deg)}
+  .media-card::before{inset:-12px;border-radius:40px;filter:url(#fluffy-soft);box-shadow:0 0 0 3px #fffaf3,0 0 0 8px rgba(247,200,187,.42),0 11px 0 rgba(224,170,145,.26),0 18px 30px rgba(146,95,70,.14)}
+  .media-card::after{border-radius:28px}
+  .media-card.is-flash::before{animation:cardFlash 1.9s ease}
+  @keyframes cardFlash{0%,100%{box-shadow:0 0 0 3px #fffaf3,0 0 0 8px rgba(247,200,187,.42),0 11px 0 rgba(224,170,145,.26),0 18px 30px rgba(146,95,70,.14)}30%,70%{box-shadow:0 0 0 8px #ffe4ac,0 0 0 14px rgba(255,217,138,.7),0 12px 0 rgba(242,139,80,.45),0 22px 36px rgba(242,139,80,.28)}}
+  .media-card video{position:relative;z-index:1;width:100%;display:block;background:#3a2620;aspect-ratio:16/9;object-fit:cover;border-radius:24px 24px 0 0}
+  .media-card audio{width:100%;margin-top:10px}
+  .media-body{position:relative;z-index:1;padding:14px 16px;background:#fffdf8;border-radius:0 0 26px 26px}
+  .media-body h4{margin:0 0 5px;font-family:var(--font-cute);font-size:15px;color:#7a3f35}
+  .media-body p{margin:0;font-size:12px;color:var(--muted)}
+  .stamp{display:inline-block;font-family:var(--font-cute);font-size:10px;color:var(--red);background:#fff1ec;border:1px dashed #efb1a8;border-radius:999px;padding:2px 8px;margin-left:6px;font-weight:800;transform:rotate(-3deg)}
+
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 30px}
+  .photo{border-radius:24px;transition:transform .25s ease}
+  .photo:hover{transform:translateY(-5px) rotate(1deg)}
+  .photo::before{inset:-12px;border-radius:38px;filter:url(#fluffy-soft);box-shadow:0 0 0 3px #fffaf3,0 0 0 8px rgba(247,200,187,.40),0 10px 0 rgba(224,170,145,.24),0 16px 28px rgba(146,95,70,.14)}
+  .photo::after{border-radius:24px}
+  .photo img{position:relative;z-index:1;width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#f6e7db;cursor:zoom-in;border-radius:20px 20px 0 0;transition:transform .35s ease}
+  .photo:hover img{transform:scale(1.04)}
+  .photo .cap{position:relative;z-index:1;padding:10px 14px;font-size:12px;color:#80665b;line-height:1.6;background:#fffdf8;border-radius:0 0 22px 22px}
+  .photo.order img{object-fit:contain;background:#fbf1e6}
+
+  details.fold{background:var(--noise),#fffdf8;border:3px solid #fffaf3;border-radius:24px;padding:16px 20px;margin:20px 0;box-shadow:0 0 0 6px rgba(247,200,187,.34),0 0 0 9px #fffaf3,0 8px 0 rgba(224,170,145,.25)}
+  details.fold summary{cursor:pointer;font-family:var(--font-cute);font-weight:800;color:#8a3f34;font-size:15px}
+  details.fold p,details.fold li{font-size:13px;color:var(--body)}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 28px;margin:26px 0}
+  .card{border-radius:26px;padding:18px;text-align:center;transition:transform .2s ease}
+  .card:hover{transform:translateY(-3px)}
+  .card::before{inset:-11px;border-radius:38px;filter:url(#fluffy-soft);box-shadow:0 0 0 3px #fffaf3,0 0 0 8px rgba(247,200,187,.38),0 9px 0 rgba(224,170,145,.24),0 14px 22px rgba(146,95,70,.12)}
+  .card::after{border-radius:26px}
+  .card .num{font-family:var(--font-cute);font-size:27px;font-weight:900;color:var(--red)}
+  .card .label{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .link-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:22px 0}
+  .link-grid a{display:block;border:3px solid #fffaf3;border-radius:20px;padding:14px 16px;font-size:14px;color:var(--body);background:var(--noise),#fffdf8;box-shadow:0 0 0 4px rgba(247,200,187,.32),0 6px 0 rgba(224,170,145,.24);transition:.2s}
+  .link-grid a:hover{background:#fff3e8;text-decoration:none;color:var(--red);transform:translateY(-2px)}
+  .link-grid small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+
+  .wx-layout{display:grid;grid-template-columns:minmax(330px,390px) 1fr;gap:44px;align-items:start}
+  .phone-shell{position:relative;isolation:isolate;width:100%;max-width:375px;margin:0 auto;padding:15px;border:none;background:transparent;border-radius:48px}
+  .phone-shell::before{content:"";position:absolute;inset:-15px;border-radius:64px;background:var(--noise),#fffaf3;filter:url(#fluffy);z-index:-1;box-shadow:0 0 0 6px #fffdf8,0 0 0 11px rgba(247,200,187,.55),0 22px 42px rgba(146,95,70,.24)}
+  .phone-shell::after{content:"";position:absolute;inset:-5px;border-radius:54px;border:3px dashed #e7b49c;pointer-events:none;z-index:5}
+  .phone-screen{position:relative;z-index:1;background:#fffaf3;border-radius:34px;overflow:hidden;height:640px;overflow-y:auto;border:3px solid #f3d9c8;box-shadow:inset 0 0 0 4px #fff}
+  .wx-top{position:sticky;top:0;z-index:2;background:#fffaf3;border-bottom:1px solid var(--line);padding:16px 14px 10px;font-size:12px;color:#80665b;display:flex;justify-content:space-between}
+  .wx-top b{font-family:var(--font-cute);color:var(--red);font-size:13px}
+  .wx-article{padding:16px 14px 26px}
+  .wx-article h4{font-family:var(--font-cute);font-size:21px;line-height:1.35;margin:0 0 6px;color:#6d352c}
+  .wx-meta{font-size:11px;color:var(--muted);margin:0 0 14px}
+  .wx-lead{font-family:var(--font-read);font-size:14px;line-height:1.9;color:var(--body);background:linear-gradient(90deg,#f1f8f4,#fff3e8);border-left:3px solid var(--green);border-radius:10px;padding:10px 12px;margin:0 0 14px}
+  .wx-article p{font-family:var(--font-read);font-size:13.5px;line-height:1.9;color:var(--body);margin:0 0 12px;text-align:justify}
+  .wx-article h5{font-family:var(--font-cute);font-size:15px;color:#8a3f34;margin:16px 0 6px}
+  .wx-fig{height:118px;border-radius:12px;margin:10px 0;background:linear-gradient(135deg,#ffe0d2,#fff1dc,#f6e9d8);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:12px;color:#9a5040;font-weight:800;border:2px dashed #efb9a8;font-family:var(--font-cute)}
+  .wx-note{font-size:11px;color:var(--muted);margin:8px 0 0}
+  .wx-qr{border:2px dashed #efb9a8;border-radius:16px;padding:12px;text-align:center;margin-top:14px;background:#fffaf3}
+  .wx-qr .qr-box{width:96px;height:96px;margin:0 auto 8px;border-radius:14px;background:repeating-conic-gradient(#6d4a3d 0 25%,transparent 0 50%) 0 0/16px 16px,#fffaf3;border:4px solid #fff}
+  .wx-qr small{font-size:11px;color:var(--muted)}
+
+  .table-wrap{overflow-x:auto;border-radius:22px;margin:22px 0;background:var(--noise),#fffdf8;border:3px solid #fffaf3;box-shadow:0 0 0 5px rgba(247,200,187,.32),0 8px 0 rgba(224,170,145,.25)}
+  table.macro{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+  table.macro th,table.macro td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  table.macro th{background:#fbe8dc;color:#7a4135;font-family:var(--font-cute)}
+
+  .boundary{border-radius:20px;padding:18px;font-size:13px;color:var(--muted);border:3px solid #fffaf3;border-left:10px solid var(--yellow);background:var(--noise),#fffdf8;box-shadow:0 0 0 5px rgba(247,200,187,.28),0 6px 0 rgba(224,170,145,.22)}
+  .missing{padding:18px;text-align:center;font-size:12px;color:#9a6b1f;background:#fff5dc;border-radius:14px}
+  .missing code{display:block;margin-top:6px;color:#8a766a;word-break:break-all}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#7a4135;color:#fffaf3;font-family:var(--font-cute);font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{position:relative;z-index:1;margin-top:56px;padding:34px 0 54px;color:#fffaf3;font-size:13px;background:linear-gradient(135deg,#b06a55,#d69073 50%,#a9b79d);box-shadow:inset 0 14px 0 #fffaf3}
+  footer a{color:#fff;text-decoration:underline}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.wx-layout{grid-template-columns:1fr;gap:36px}.fur-edge{display:none}}
+  @media(max-width:860px){.grid3,.grid2,.photo-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.link-grid{grid-template-columns:1fr}.article{padding:24px 20px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="fluffy" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="1.2"/>
+    </filter>
+    <filter id="fluffy-soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.9"/>
+    </filter>
+    <filter id="felt3d" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="2" flood-color="#8a4b3a" flood-opacity=".35"/>
+    </filter>
+    <linearGradient id="creamFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f2d9c6"/></linearGradient>
+    <linearGradient id="pinkFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9d2"/><stop offset="1" stop-color="#e99b93"/></linearGradient>
+    <linearGradient id="brownFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a27f"/><stop offset="1" stop-color="#a56d4f"/></linearGradient>
+    <linearGradient id="orangeFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc07d"/><stop offset="1" stop-color="#e78745"/></linearGradient>
+    <linearGradient id="greenFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe7c6"/><stop offset="1" stop-color="#8fb48a"/></linearGradient>
+    <linearGradient id="blueFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e8ff"/><stop offset="1" stop-color="#91b4e6"/></linearGradient>
+
+    <!-- 小动物 -->
+    <symbol id="felt-bunny" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <ellipse cx="30" cy="24" rx="9" ry="19" fill="url(#creamFelt)" stroke="#fff" stroke-width="2"/>
+        <ellipse cx="50" cy="24" rx="9" ry="19" fill="url(#creamFelt)" stroke="#fff" stroke-width="2"/>
+        <ellipse cx="30" cy="25" rx="4" ry="12" fill="#f7b8b0"/>
+        <ellipse cx="50" cy="25" rx="4" ry="12" fill="#f7b8b0"/>
+        <circle cx="40" cy="48" r="22" fill="url(#creamFelt)" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="32" cy="46" r="2.2" fill="#4a3028"/><circle cx="48" cy="46" r="2.2" fill="#4a3028"/>
+        <ellipse cx="40" cy="52" rx="3" ry="2" fill="#e88b84"/>
+        <circle cx="25" cy="53" r="4" fill="#ffd4cf" opacity=".8"/><circle cx="55" cy="53" r="4" fill="#ffd4cf" opacity=".8"/>
+      </g>
+    </symbol>
+
+    <symbol id="felt-bear" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <circle cx="24" cy="24" r="11" fill="url(#brownFelt)" stroke="#fff" stroke-width="2"/>
+        <circle cx="56" cy="24" r="11" fill="url(#brownFelt)" stroke="#fff" stroke-width="2"/>
+        <circle cx="24" cy="24" r="5" fill="#f4c9b0"/><circle cx="56" cy="24" r="5" fill="#f4c9b0"/>
+        <circle cx="40" cy="46" r="23" fill="url(#brownFelt)" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="32" cy="44" r="2.3" fill="#3d2a22"/><circle cx="48" cy="44" r="2.3" fill="#3d2a22"/>
+        <ellipse cx="40" cy="52" rx="8" ry="6" fill="#f4c9b0"/><ellipse cx="40" cy="50" rx="3" ry="2" fill="#5b3b2c"/>
+        <circle cx="25" cy="53" r="4" fill="#e58b7d" opacity=".55"/><circle cx="55" cy="53" r="4" fill="#e58b7d" opacity=".55"/>
+      </g>
+    </symbol>
+
+    <symbol id="felt-cat" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <path d="M18 32 L22 12 L36 26 Z" fill="url(#orangeFelt)" stroke="#fff" stroke-width="2"/>
+        <path d="M62 32 L58 12 L44 26 Z" fill="url(#orangeFelt)" stroke="#fff" stroke-width="2"/>
+        <circle cx="40" cy="46" r="23" fill="url(#creamFelt)" stroke="#fff" stroke-width="2.5"/>
+        <path d="M24 34 Q32 26 40 34 M40 34 Q48 26 56 34" fill="none" stroke="#e09a70" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="32" cy="45" r="2.3" fill="#4a3028"/><circle cx="48" cy="45" r="2.3" fill="#4a3028"/>
+        <path d="M37 51 Q40 54 43 51" fill="none" stroke="#c75b4b" stroke-width="2"/>
+        <path d="M20 48 L10 45 M20 53 L10 55 M60 48 L70 45 M60 53 L70 55" stroke="#d9a88f" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="25" cy="53" r="4" fill="#ffd4cf" opacity=".8"/><circle cx="55" cy="53" r="4" fill="#ffd4cf" opacity=".8"/>
+      </g>
+    </symbol>
+
+    <symbol id="felt-fox" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <path d="M16 34 L20 10 L36 24 Z" fill="url(#orangeFelt)" stroke="#fff" stroke-width="2"/>
+        <path d="M64 34 L60 10 L44 24 Z" fill="url(#orangeFelt)" stroke="#fff" stroke-width="2"/>
+        <circle cx="40" cy="46" r="23" fill="url(#orangeFelt)" stroke="#fff" stroke-width="2.5"/>
+        <path d="M22 50 Q40 66 58 50 Q50 60 40 60 Q30 60 22 50 Z" fill="#fff8ef"/>
+        <circle cx="32" cy="43" r="2.2" fill="#3d2a22"/><circle cx="48" cy="43" r="2.2" fill="#3d2a22"/>
+        <ellipse cx="40" cy="51" rx="3" ry="2.2" fill="#4a3028"/>
+        <circle cx="25" cy="53" r="4" fill="#ffe0d6" opacity=".7"/><circle cx="55" cy="53" r="4" fill="#ffe0d6" opacity=".7"/>
+      </g>
+    </symbol>
+
+    <symbol id="felt-panda" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <circle cx="23" cy="24" r="11" fill="#4a3a36" stroke="#fff" stroke-width="2"/>
+        <circle cx="57" cy="24" r="11" fill="#4a3a36" stroke="#fff" stroke-width="2"/>
+        <circle cx="40" cy="46" r="23" fill="#fffaf3" stroke="#fff" stroke-width="2.5"/>
+        <ellipse cx="30" cy="44" rx="8" ry="10" fill="#4a3a36"/><ellipse cx="50" cy="44" rx="8" ry="10" fill="#4a3a36"/>
+        <circle cx="30" cy="44" r="2.2" fill="#fff"/><circle cx="50" cy="44" r="2.2" fill="#fff"/>
+        <ellipse cx="40" cy="53" rx="3" ry="2" fill="#4a3a36"/>
+        <circle cx="25" cy="55" r="4" fill="#ffd4cf" opacity=".8"/><circle cx="55" cy="55" r="4" fill="#ffd4cf" opacity=".8"/>
+      </g>
+    </symbol>
+
+    <symbol id="felt-koala" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <circle cx="18" cy="34" r="15" fill="url(#blueFelt)" stroke="#fff" stroke-width="2"/>
+        <circle cx="62" cy="34" r="15" fill="url(#blueFelt)" stroke="#fff" stroke-width="2"/>
+        <circle cx="18" cy="34" r="7" fill="#f4d9cf"/><circle cx="62" cy="34" r="7" fill="#f4d9cf"/>
+        <circle cx="40" cy="48" r="22" fill="url(#blueFelt)" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="32" cy="44" r="2" fill="#3d2a22"/><circle cx="48" cy="44" r="2" fill="#3d2a22"/>
+        <ellipse cx="40" cy="52" rx="8" ry="10" fill="#f7d9d0"/>
+        <ellipse cx="40" cy="50" rx="3.5" ry="3" fill="#4a3028"/>
+      </g>
+    </symbol>
+
+    <!-- 板块文本按键 -->
+    <symbol id="key-book" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <rect x="14" y="18" width="52" height="44" rx="8" fill="url(#pinkFelt)" stroke="#fff" stroke-width="2.5"/>
+        <path d="M40 18 V62" stroke="#fff" stroke-width="3"/>
+        <path d="M22 28 H34 M22 36 H34 M46 28 H58 M46 36 H58" stroke="#fff8ef" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M24 50 H36 M46 50 H56" stroke="#fff8ef" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </symbol>
+
+    <symbol id="key-mic" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <rect x="30" y="10" width="20" height="34" rx="10" fill="url(#orangeFelt)" stroke="#fff" stroke-width="2.5"/>
+        <path d="M22 36 Q22 56 40 56 Q58 56 58 36" fill="none" stroke="#d98a5f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 56 V68 M30 68 H50" stroke="#d98a5f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M34 18 H46 M34 26 H46" stroke="#fff8ef" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <symbol id="key-camera" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <rect x="12" y="24" width="56" height="38" rx="10" fill="url(#blueFelt)" stroke="#fff" stroke-width="2.5"/>
+        <path d="M26 24 L32 14 H48 L54 24" fill="#d9a87f" stroke="#fff" stroke-width="2"/>
+        <circle cx="40" cy="44" r="12" fill="#fffaf3" stroke="#fff" stroke-width="2"/>
+        <circle cx="40" cy="44" r="6" fill="#91b4e6"/>
+        <circle cx="64" cy="32" r="3" fill="#ffd36e"/>
+      </g>
+    </symbol>
+
+    <symbol id="key-chart" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <rect x="12" y="14" width="56" height="52" rx="10" fill="url(#creamFelt)" stroke="#fff" stroke-width="2.5"/>
+        <rect x="22" y="42" width="8" height="16" rx="2" fill="#e85d4a"/>
+        <rect x="34" y="34" width="8" height="24" rx="2" fill="#f28b50"/>
+        <rect x="46" y="26" width="8" height="32" rx="2" fill="#9dbf95"/>
+        <path d="M20 34 L34 28 L48 32 L62 22" fill="none" stroke="#6f8fb5" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <symbol id="key-mail" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <rect x="12" y="22" width="56" height="38" rx="8" fill="url(#pinkFelt)" stroke="#fff" stroke-width="2.5"/>
+        <path d="M14 24 L40 44 L66 24" fill="none" stroke="#fff8ef" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M16 58 L32 44 M64 58 L48 44" stroke="#fff8ef" stroke-width="2" opacity=".7"/>
+        <circle cx="40" cy="44" r="4" fill="#ffd36e"/>
+      </g>
+    </symbol>
+
+    <symbol id="key-note" viewBox="0 0 80 80">
+      <g filter="url(#felt3d)">
+        <rect x="18" y="10" width="44" height="60" rx="8" fill="url(#creamFelt)" stroke="#fff" stroke-width="2.5"/>
+        <path d="M26 24 H54 M26 34 H54 M26 44 H46" stroke="#d5a58f" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+        <path d="M46 56 L56 46 L62 52 L52 62 L44 64 Z" fill="#e85d4a" stroke="#fff" stroke-width="1.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<span class="fur-edge left" aria-hidden="true"></span>
+<span class="fur-edge right" aria-hidden="true"></span>
+
+<div class="plush-scene" aria-hidden="true">
+  <span class="pompom p1"></span><span class="pompom p2"></span><span class="pompom p3"></span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">2026 双十一 · 大学生消费毛毡特稿</p>
+        <h1>理性比价，败给凑单</h1>
+        <p class="sub">100份问卷 × 3段采访视频 × 4段采访音频 × 快递站现场 × 交互数据看板</p>
+        <div class="tags">
+          <span class="tag">文本阐释</span><span class="tag">人物采访</span><span class="tag">开箱现场</span><span class="tag">数据证据</span><span class="tag">公众号发布版</span>
+        </div>
+        <div class="hero-links">
+          <a class="plush-btn" href="#text" data-target="#text"><span class="felt-icon"><svg><use href="#felt-bunny"/></svg></span><span class="plush-label">读特稿</span><span class="spark">✨</span></a>
+          <a class="plush-btn" href="#interview" data-target="#interview"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">拆采访</span><span class="spark">✨</span></a>
+          <a class="plush-btn" href="#photos" data-target="#photos"><span class="felt-icon"><svg><use href="#felt-cat"/></svg></span><span class="plush-label">看现场</span><span class="spark">✨</span></a>
+          <a class="plush-btn" href="#data" data-target="#data"><span class="felt-icon"><svg><use href="#felt-fox"/></svg></span><span class="plush-label">查数据</span><span class="spark">✨</span></a>
+          <a class="plush-btn" href="#wechat" data-target="#wechat"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">看公众号版</span><span class="spark">✨</span></a>
+          <a class="plush-btn" href="dashboard.html" data-href="dashboard.html"><span class="felt-icon"><svg><use href="#felt-koala"/></svg></span><span class="plush-label">交互看板</span><span class="spark">✨</span></a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <span class="tape">🧶 2026 双十一手账</span>
+        <img src="media/img/plush-hero.jpg" alt="毛毡双十一购物场景" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="fallback" style="display:none"><b>🧸🛒🎀</b><br>把参考图保存为<br><code>media/img/plush-hero.jpg</code></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#text">文本阐释</a><a href="#interview">人物采访</a><a href="#photos">现场影像</a>
+    <a href="#data">可视化数据</a><a href="#wechat">公众号发布版</a><a href="#method">方法与声明</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="text" class="section reveal">
+    <h2><span class="sec-key"><svg><use href="#key-book"/></svg></span>文本阐释</h2>
+    <p class="desc">以文字搭骨架：回答“为什么理性比价会败给凑单”。点击小动物按钮，可跳到对应采访或展开音频。</p>
+
+    <div class="lead">
+      <span class="pin" aria-hidden="true">🧷</span>
+      <strong>导语</strong>：为了凑够“满300减50”，有人多买了两包纸巾和一件原本不需要的小物。双十一结束后，账单让她觉得“有点后悔”。一份覆盖100名实际下单大学生的问卷显示，57%的样本出现“经常/偶尔后悔、觉得花超了”；控制其他变量后，与后悔显著相关的不是查价，而是“为凑单买不需要的东西”。大学生并非不理性——86%的样本支出在600元以下，66%靠历史价或跨平台比价判断“真便宜”；但理性比价，常在复杂规则和凑单机制前失守。
+    </div>
+
+    <article class="article">
+      <h3>01 大盘刚需，样本克制：反向消费的底色</h3>
+      <p>宏观侧，国家统计局数据显示，2026年11月社会消费品零售总额当月44096亿元，同比+0.5%，刚需为主。微观问卷里，双十一当月网购支出300元以下50人、300—599元36人，两档合计86.0%；生活费以1500—1999元为主。</p>
+      <p>下单最主要原因是“本来就需要、双十一价格合适才买”，占50.0%；判断“是不是真便宜”，主要靠历史价格（35.0%）与跨平台比价（31.0%），合计66.0%，仅9.0%依赖主播承诺最低价。样本呈现的是不追高奢、重真实需求、重价格依据的反向消费底色。</p>
+    </article>
+
+    <article class="article">
+      <h3>02 会算单价，却常常不列清单</h3>
+      <p>理性倾向存在，执行层面偏弱。一定提前列清单定预算的仅11.0%，大致有想法48.0%，基本不列23.0%，完全不列18.0%；每次查前1—3个月价格仅7.0%，偶尔查/基本不查合计67.0%。</p>
+      <p>更值得看的是自我标签与行为测量的背离：自评“理性型”20人中，6人客观理性指数低于中位数，占30.0%，构成“假性理性”；自评“冲动型”14人中，8人理性指数不低于中位数，占57.1%。理性不是贴标签，得看有没有预算前置、查价动作和冷静期。</p>
+      <div class="cite-row">
+        <span class="cite-text">采访对应：为什么知道比价却不列清单？</span>
+        <a class="plush-btn small" href="#audio-1" data-target="#audio-1" data-audio="media/audio/interview-1.mp3"><span class="felt-icon"><svg><use href="#felt-bunny"/></svg></span><span class="plush-label">听受访者A音频01</span><span class="spark">✨</span></a>
+        <span class="mini-player" data-player-for="audio-1"></span>
+      </div>
+    </article>
+
+    <article class="article">
+      <h3>03 规则越复杂，凑单越容易接管决策</h3>
+      <p>非需求触发并不少：凑满减20.0%、限时稀缺21.0%、主播带动9.0%，合计50.0%。39.0%偶尔、7.0%经常为凑满减买过原本不需要的东西；这些凑单品中“用了一部分/大部分没用/完全没用”合计52人，闲置客观存在。</p>
+      <p>Q10矩阵中，“满减规则越复杂，我越容易放弃计算、直接按推荐买”均值3.32，居前列。宏观侧，星图报告称“满减凑单大幅退场、官方直降”，但微观个体仍保留规则疲劳和行为惯性。</p>
+      <div class="cite-row">
+        <span class="cite-text">采访对应：最近一次凑单买了什么、最后闲置了吗？</span>
+        <a class="plush-btn small" href="#video-2" data-target="#video-2"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看受访者B开箱</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-2" data-target="#audio-2" data-audio="media/audio/interview-2.mp3"><span class="felt-icon"><svg><use href="#felt-cat"/></svg></span><span class="plush-label">听音频02</span><span class="spark">✨</span></a>
+        <span class="mini-player" data-player-for="audio-2"></span>
+      </div>
+    </article>
+
+    <article class="article">
+      <h3>04 真正让人后悔的，是凑单不是查价</h3>
+      <p>购后“经常/偶尔后悔、觉得花超了”合计57.0%。单变量看，查价频率与后悔呈正向关联（r=0.226，p=0.024），按编码方向是“越不查价、越不后悔”，与常识相反。但多元回归控制凑单后，查价不再显著（b=0.045，p=0.628），规则复杂放弃也不显著（b=-0.030，p=0.734），只有凑单频率显著（b=0.497，p&lt;0.001）：越不为凑单买不需要的东西，越少后悔。查价只是表面背锅，凑单才是后悔的主要驱动。横断面数据不能判定因果，但机制方向清楚。</p>
+      <div class="cite-row">
+        <span class="cite-text">采访对应：最后悔的一件凑单品是什么？如果重来怎么改？</span>
+        <a class="plush-btn small" href="#audio-3" data-target="#audio-3" data-audio="media/audio/interview-3.mp3"><span class="felt-icon"><svg><use href="#felt-fox"/></svg></span><span class="plush-label">听受访者C音频03</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-4" data-target="#audio-4" data-audio="media/audio/interview-4.mp3"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">听匿名音频04</span><span class="spark">✨</span></a>
+        <span class="mini-player" data-player-for="audio-3"></span>
+        <span class="mini-player" data-player-for="audio-4"></span>
+      </div>
+    </article>
+
+    <article class="article">
+      <h3>05 AI认知热，使用还没热</h3>
+      <p>宏观侧，京东11.11战报称售出超5000万件AI产品、AI趋势品成交额+100%，但集中于头部品类；这是平台自报数据。问卷侧，用过AI工具（含1—2次）合计50.0%，没用过但听说过37.0%，完全没听过13.0%——认知度高，实际使用未普及。最希望获得真实买家评价的占56.0%。</p>
+      <p>语义主题对照也显示：问卷语料在比价核验、凑单满减、AI工具三维各命中6次；公开报告语料集中于凑单满减（5）与AI工具（3），比价核验为0。宏观叙事已转向“规则退场与AI热点”，微观个体仍以比价核验应对大促。</p>
+      <div class="cite-row">
+        <span class="cite-text">采访对应：你用过AI算划不划算吗？信吗？</span>
+        <a class="plush-btn small" href="#video-3" data-target="#video-3"><span class="felt-icon"><svg><use href="#felt-koala"/></svg></span><span class="plush-label">看受访者C视频03</span><span class="spark">✨</span></a>
+      </div>
+    </article>
+
+    <div class="article">
+      <h3>结语</h3>
+      <p>这份样本里的双十一，不是“理性缺席”，而是“理性比价有底色、执行仍不足”。真实需求仍是主流，比价核验仍是主要判断依据；但列清单、每次查价比例低，凑单与限时氛围仍在制造闲置和后悔。对大学生来说，最有效的“反冲动”不是多背几条规则，而是少为凑单买不需要的东西；对平台来说，规则越复杂，越容易把消费者推向“放弃计算、直接按推荐买”。</p>
+    </div>
+  </section>
+
+  <section id="interview" class="section reveal">
+    <h2><span class="sec-key"><svg><use href="#key-mic"/></svg></span>人物采访 · 开箱</h2>
+    <p class="desc">3段视频 + 4段音频。上方小动物按钮点击后会滚动到这里，并高亮对应毛毡卡片。</p>
+
+    <details class="fold" open>
+      <summary>采访提纲与提问逻辑（对应问卷 Q1—Q11）</summary>
+      <p><strong>暖场：</strong>年级、专业、平时网购频率；最近一次双十一买了什么。</p>
+      <p><strong>购买前准备与比价（Q1/Q2）：</strong>会列清单/定预算吗？会查前1—3个月价格吗？有没有查完发现没便宜多少？</p>
+      <p><strong>凑单与囤货（Q4/Q5/Q8）：</strong>为凑满减买过不需要的吗？最近一次买的是什么、用完没？看账单后悔吗？</p>
+      <p><strong>下单触发与信息甄别（Q3/Q6/Q10）：</strong>真实需求还是满减/限时/主播带动？看历史价、跨平台还是主播最低价？信“全网最低”吗？</p>
+      <p><strong>AI工具（Q7）：</strong>用过豆包/Kimi/淘宝问问算划算吗？准吗？不用是没听过、不会用还是没必要？</p>
+      <p><strong>自评与假性理性（Q11/Q8）：</strong>你觉得自己冲动/混合/理性？理性主要做到哪一点？有没有没算清就下单？理性分1—10打几分？</p>
+      <p><strong>收尾：</strong>下次最想改掉什么习惯？最希望平台/工具帮什么？想对“凑单上头”的自己说什么？</p>
+    </details>
+
+    <details class="fold">
+      <summary>采访前统一告知与伦理说明（录音留痕）</summary>
+      <p>“我们是在做一门课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
+      <p>露脸者：口头同意 + 书面/电子同意截图。匿名者：只录声音、用化名、不出现可识别信息，必要时变声。原始音视频与同意记录随光盘提交。</p>
+      <p><strong>提醒：</strong>采访录音里若直接说了另一门课程名，新闻作品提交时可在剪辑片头用字幕统一为“大学生双十一消费调查”，或保留原声但在文字说明里注明“同一组真实采访素材同时用于课程实践，新闻作品独立剪辑、写作与呈现”。</p>
+    </details>
+
+    <div class="grid3" id="videoGrid"></div>
+    <div class="grid2" id="audioGrid" style="margin-top:28px"></div>
+  </section>
+
+  <section id="photos" class="section reveal">
+    <h2><span class="sec-key"><svg><use href="#key-camera"/></svg></span>现场影像 · 包裹与取件</h2>
+    <p class="desc">快递站、包裹货架、校园电动车与抽纸订单截图。点击图片可放大查看。</p>
+    <div class="photo-grid" id="photoGrid"></div>
+  </section>
+
+  <section id="data" class="section reveal">
+    <h2><span class="sec-key"><svg><use href="#key-chart"/></svg></span>可视化数据 · 证据箱</h2>
+    <p class="desc">交互图表、样本构成、Q10雷达、聚类与语义主题在独立看板中；本板块只做入口与宏观—微观互证，不重复公众号里的5张静态图。</p>
+
+    <div class="cards">
+      <div class="card"><div class="num">100</div><div class="label">有效样本</div></div>
+      <div class="card"><div class="num">82.0%</div><div class="label">有效率</div></div>
+      <div class="card"><div class="num">57.0%</div><div class="label">经常/偶尔后悔</div></div>
+      <div class="card"><div class="num">50.0%</div><div class="label">用过AI工具</div></div>
+    </div>
+
+    <p style="margin:26px 0;display:flex;gap:16px;flex-wrap:wrap">
+      <a class="plush-btn" href="dashboard.html" data-href="dashboard.html"><span class="felt-icon"><svg><use href="#felt-cat"/></svg></span><span class="plush-label">进入交互数据看板</span><span class="spark">✨</span></a>
+      <a class="plush-btn small" href="dashboard.html#fig9" data-href="dashboard.html#fig9"><span class="felt-icon"><svg><use href="#felt-fox"/></svg></span><span class="plush-label">看Q10雷达</span></a>
+      <a class="plush-btn small" href="dashboard.html#fig10" data-href="dashboard.html#fig10"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">看聚类</span></a>
+      <a class="plush-btn small" href="dashboard.html#fig11" data-href="dashboard.html#fig11"><span class="felt-icon"><svg><use href="#felt-koala"/></svg></span><span class="plush-label">看语义主题</span></a>
+    </p>
+
+    <div class="table-wrap">
+      <table class="macro">
+        <tr><th>维度</th><th>宏观/平台数据</th><th>本次问卷（N=100）</th><th>互证/偏差</th></tr>
+        <tr><td>大盘与刚需</td><td>国家统计局：2026年11月社零44096亿元，同比+0.5%</td><td>真实需求下单50.0%；86.0%支出在600元以下</td><td>宏观刚需与样本克制方向一致</td></tr>
+        <tr><td>规则与凑单</td><td>星图：满减凑单大幅退场、官方直降</td><td>规则复杂放弃计算均值3.32；46%为凑满减买过不需要的东西；52人闲置</td><td>平台规则在简化，微观行为惯性仍在</td></tr>
+        <tr><td>AI工具</td><td>京东战报：AI产品超5000万件、AI趋势品+100%（平台自报）</td><td>实际用过50.0%、听说未用37.0%、没听过13.0%</td><td>宏观热度高，样本使用未普及；口径不同</td></tr>
+        <tr><td>后悔机制</td><td>—</td><td>57%后悔；回归仅凑单频率显著（b=0.497, p&lt;0.001）</td><td>查价单变量反常识，控制凑单后不显著</td></tr>
+      </table>
+    </div>
+
+    <div class="link-grid">
+      <a href="data/raw.xlsx" target="_blank" rel="noopener">原始问卷源数据<small>data/raw.xlsx</small></a>
+      <a href="data/clean_result.xlsx" target="_blank" rel="noopener">有效样本核验表<small>data/clean_result.xlsx</small></a>
+      <a href="data/report_news.docx" target="_blank" rel="noopener">调查数据支撑材料（新闻版）<small>data/report_news.docx</small></a>
+      <a href="data/clean_log.html" target="_blank" rel="noopener">样本清洗与核验说明<small>data/clean_log.html</small></a>
+    </div>
+
+    <div class="boundary">
+      边界：便利抽样、IP以四川/成都为主；大二80人、女生79人；有效N=100刚过门槛；全部为自报横断面单选，不能作因果推断；理性指数为探索性合成指标（Cronbach α=0.243），仅用于分组与交叉，不作个体诊断。国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报，口径不同仅作互证。
+    </div>
+  </section>
+
+  <section id="wechat" class="section reveal">
+    <h2><span class="sec-key"><svg><use href="#key-mail"/></svg></span>公众号发布版 · 手机预览</h2>
+    <p class="desc">微信文章不能直接嵌入网页，这里做成 375px 毛毡手机预览：展示标题、导语、图位与章节节奏；发布后替换真实链接/二维码。</p>
+
+    <div class="wx-layout">
+      <div class="phone-shell">
+        <div class="phone-screen">
+          <div class="wx-top"><span>公众号预览</span><b>理性比价，败给凑单</b></div>
+          <div class="wx-article">
+            <h4>理性比价，败给凑单</h4>
+            <p class="wx-meta">——2026双十一大学生反向消费与冲动凑单观察</p>
+            <p class="wx-lead"><strong>导语：</strong>100份有效样本，57%出现后悔；真正制造后悔的不是查价，而是为凑单买了不需要的东西……</p>
+            <h5>01 大盘刚需，样本克制</h5>
+            <p>宏观社零44096亿元，同比+0.5%；样本86%支出在600元以下，真实需求下单占50.0%。</p>
+            <div class="wx-fig">图1 答卷回收时间趋势<br>N=122｜首日52份</div>
+            <div class="wx-fig">图2 宏观刚需 × 问卷低支出</div>
+            <h5>02 会算单价，却常常不列清单</h5>
+            <p>一定列清单仅11.0%，每次查价仅7.0%；自评理性型中6人客观指数低于中位。</p>
+            <h5>03 规则越复杂，凑单越容易接管决策</h5>
+            <p>46%为凑满减买过不需要的东西；52人出现闲置。</p>
+            <div class="wx-fig">图3 规则疲劳与凑单闲置</div>
+            <h5>04 真正让人后悔的，是凑单不是查价</h5>
+            <p>57%经常/偶尔后悔；回归控制后，仅凑单频率显著（b=0.497）。</p>
+            <div class="wx-fig">图4 回归系数：凑单显著</div>
+            <h5>05 AI认知热，使用还没热</h5>
+            <p>实际用过50.0%、听说未用37.0%、没听过13.0%。</p>
+            <div class="wx-fig">图5 AI工具使用经历</div>
+            <p class="wx-note">* 本手机框为版式预览，不是真实公众号文章嵌入。发布后请替换真实链接与二维码。</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="article" style="margin-top:0">
+          <h3>发布入口与二维码</h3>
+          <p style="font-size:14px;color:#5b4036">公众号完整版包含5张自绘静态图、图注与参考文献；本网站作为其多媒体延伸，提供采访音视频、现场影像与交互看板。</p>
+          <p style="margin:12px 0;display:flex;gap:14px;flex-wrap:wrap">
+            <a class="plush-btn" href="#" data-toast="发布后替换为真实公众号推送链接"><span class="felt-icon"><svg><use href="#key-note"/></svg></span><span class="plush-label">公众号推送链接（占位）</span><span class="spark">✨</span></a>
+            <a class="plush-btn" href="https://liuyu0824-rdb.github.io/double11-news/"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">本专题页</span><span class="spark">✨</span></a>
+          </p>
+          <div class="wx-qr">
+            <div class="qr-box" aria-label="二维码占位"></div>
+            <small>二维码占位：发布后替换为指向本专题页或公众号文章的二维码。公众号正文外链受限时，请把专题页放进“阅读原文”。</small>
+          </div>
+        </div>
+
+        <details class="fold" open>
+          <summary>公众号与网站如何分工（编辑说明）</summary>
+          <p><strong>公众号：</strong>承担移动端完整阅读与5张静态图表，适合转发、收藏、评论。</p>
+          <p><strong>网站文本阐释：</strong>把长文拆成“论点骨架”，每节末尾用小动物按钮指向对应采访/数据，避免重复贴图。</p>
+          <p><strong>采访板块：</strong>只放人的声音、画面、现场照片与提纲，补足文章无法承载的细节。</p>
+          <p><strong>数据板块：</strong>只放交互看板入口、宏观—微观对照表与数据下载，不再重复5张静态图。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="section reveal">
+    <h2><span class="sec-key"><svg><use href="#key-note"/></svg></span>方法与声明</h2>
+    <details class="fold" open>
+      <summary>受访者与素材映射（发布前替换真实信息）</summary>
+      <div class="table-wrap" style="margin-top:8px">
+        <table class="macro">
+          <tr><th>编号</th><th>匿名身份</th><th>素材</th><th>对应主题</th></tr>
+          <tr><td>A</td><td>某大二女生（待填）</td><td>视频01、音频01</td><td>列清单/查价/为什么知道比价却不做</td></tr>
+          <tr><td>B</td><td>某大三男生（待填）</td><td>视频02、音频02</td><td>凑单买了什么/闲置/账单后悔</td></tr>
+          <tr><td>C</td><td>某消费心理教师或学生（待填）</td><td>视频03、音频03</td><td>规则复杂/限时/AI工具/自评理性</td></tr>
+          <tr><td>D</td><td>匿名音频（待填）</td><td>音频04</td><td>“假性理性”深访/金句/下次最想改的习惯</td></tr>
+        </table>
+      </div>
+    </details>
+    <details class="fold">
+      <summary>事实核查与新闻规范</summary>
+      <p>① 统一写“100份有效样本”“样本中”“便利抽样”，不写“全国大学生普遍”；② 57%是样本后悔比例，不写“多数大学生都后悔”；③ 回归写“控制其他变量后显著相关”，不写“导致”；④ 国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报；⑤ 采访引语回访确认，匿名写“某大二女生”等；⑥ 快递面单与订单截图脱敏，不出现姓名、学校、手机号、地址。</p>
+    </details>
+    <details class="fold">
+      <summary>AI工具使用声明</summary>
+      <p>本作品使用AI工具辅助选题讨论、提纲整理、代码调试、图表生成辅助与文字校对；新闻采访、拍摄录音、事实核查、引语确认、内容判断与最终作品由作者独立完成。未使用AI生成受访者、配音或虚构引语。问卷数据真实回收，二手数据均标注来源与口径。</p>
+    </details>
+    <details class="fold">
+      <summary>数据支撑材料说明</summary>
+      <p>本新闻作品引用一份围绕2026双十一大学生购买决策的问卷调查（有效样本100份）作为数据支撑；该调查同时用于课程方法训练。新闻作品独立完成采访、写作、音视频制作与网页呈现，仅引用其问卷数据与统计结果，不将原课程报告作为新闻作品主体提交。</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>2026双十一大学生消费融合特稿｜有效样本 N=100｜文本阐释、人物采访、现场影像、可视化数据、公众号发布版</p>
+    <p>专题页：<a href="https://liuyu0824-rdb.github.io/double11-news/">https://liuyu0824-rdb.github.io/double11-news/</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var VIDEOS = [
+    {id:'video-1', title:'采访视频 01｜受访者A', desc:'主题：列清单/查价/为什么知道比价却不做（身份待填）', src:'media/video/interview-1.mp4'},
+    {id:'video-2', title:'采访视频 02｜受访者B', desc:'主题：凑单买了什么/闲置/账单后悔（身份待填）', src:'media/video/interview-2.mp4'},
+    {id:'video-3', title:'采访视频 03｜受访者C', desc:'主题：规则复杂/限时/AI工具/自评理性（身份待填）', src:'media/video/interview-3.mp4'}
+  ];
+  var AUDIOS = [
+    {id:'audio-1', title:'采访音频 01｜受访者A', desc:'为什么知道比价却不列清单/不查价', src:'media/audio/interview-1.mp3'},
+    {id:'audio-2', title:'采访音频 02｜受访者B', desc:'最近一次凑单买了什么、最后闲置了吗', src:'media/audio/interview-2.mp3'},
+    {id:'audio-3', title:'采访音频 03｜受访者C', desc:'最后悔的一件凑单品/如果重来怎么改', src:'media/audio/interview-3.mp3'},
+    {id:'audio-4', title:'采访音频 04｜匿名深访', desc:'自评理性与“假性理性”反差/下次最想改的习惯', src:'media/audio/interview-4.mp3'}
+  ];
+  var PHOTOS = [
+    {src:'media/img/express-hall.jpg', cap:'校园快递中心中庭：货架编号201—206，工作人员分拣包裹｜作者摄'},
+    {src:'media/img/express-shelves.jpg', cap:'蓝色货架上的包裹与编号格口｜作者摄（面单已避免特写）'},
+    {src:'media/img/express-sf-jd.jpg', cap:'顺丰与京东快递点，双十一后仍在吞吐包裹｜作者摄'},
+    {src:'media/img/express-taobao.jpg', cap:'淘宝驿站红色货架25—28、39—40｜作者摄'},
+    {src:'media/img/campus-scooter-1.jpg', cap:'校园电瓶车停放处：取件、搬货的日常交通工具｜作者摄'},
+    {src:'media/img/campus-scooter-2.jpg', cap:'教学楼前的电动车与步行学生｜作者摄'},
+    {src:'media/img/campus-scooter-3.jpg', cap:'校园道路上的共享单车与电动车｜作者摄'},
+    {src:'media/img/order-tissue.jpg', cap:'受访者订单截图：抽纸16包，原价79.9元，实付18.91元（已脱敏）', order:true}
+  ];
+
+  function renderVideos(){
+    var html='';
+    VIDEOS.forEach(function(v,i){
+      html += '<div class="media-card" id="'+v.id+'"><video controls playsinline preload="metadata" src="'+v.src+'"></video>';
+      html += '<div class="media-body"><h4>'+v.title+'<span class="stamp">开箱 0'+(i+1)+'</span></h4><p>'+v.desc+'</p></div>';
+      html += '<div class="missing" hidden>未找到视频<code>'+v.src+'</code>请上传到仓库 media/video/ 后刷新。</div></div>';
+    });
+    document.getElementById('videoGrid').innerHTML = html;
+    document.querySelectorAll('#videoGrid video').forEach(function(el){
+      var card = el.closest('.media-card'); var miss = card.querySelector('.missing');
+      el.addEventListener('error', function(){ el.style.display='none'; miss.hidden=false; });
+    });
+  }
+  function renderAudios(){
+    var html='';
+    AUDIOS.forEach(function(a,i){
+      html += '<div class="media-card" id="'+a.id+'"><div class="media-body"><h4>'+a.title+'<span class="stamp">语音 0'+(i+1)+'</span></h4><p>'+a.desc+'</p>';
+      html += '<audio controls preload="none" src="'+a.src+'"></audio></div>';
+      html += '<div class="missing" hidden>未找到音频<code>'+a.src+'</code>请上传到仓库 media/audio/ 后刷新。</div></div>';
+    });
+    document.getElementById('audioGrid').innerHTML = html;
+    document.querySelectorAll('#audioGrid audio').forEach(function(el){
+      var card = el.closest('.media-card'); var miss = card.querySelector('.missing');
+      el.addEventListener('error', function(){ el.style.display='none'; miss.hidden=false; });
+    });
+  }
+  function renderPhotos(){
+    var html='';
+    PHOTOS.forEach(function(p){
+      html += '<div class="photo'+(p.order?' order':'')+'">';
+      html += '<img src="'+p.src+'" alt="'+p.cap+'" loading="lazy" onclick="window.open(this.src)">';
+      html += '<div class="cap">'+p.cap+'</div>';
+      html += '<div class="missing" hidden>未找到图片<code>'+p.src+'</code>请上传到仓库 media/img/ 后刷新。</div></div>';
+    });
+    document.getElementById('photoGrid').innerHTML = html;
+    document.querySelectorAll('#photoGrid img').forEach(function(el){
+      var box = el.closest('.photo'); var miss = box.querySelector('.missing');
+      el.addEventListener('error', function(){ el.style.display='none'; miss.hidden=false; });
+    });
+  }
+  renderVideos(); renderAudios(); renderPhotos();
+
+  function playButtonState(el, after){
+    if(el.classList.contains('is-pressing')) return;
+    el.classList.add('is-pressing');
+    setTimeout(function(){
+      el.classList.remove('is-pressing');
+      el.classList.add('is-played');
+      if(typeof after === 'function') after();
+    }, 520);
+  }
+  function toggleMini(src, targetId){
+    var box = document.querySelector('.mini-player[data-player-for="'+targetId+'"]');
+    if(!box) return;
+    var audio = box.querySelector('audio');
+    if(!audio){
+      box.innerHTML = '<audio controls preload="none" src="'+src+'"></audio>';
+      audio = box.querySelector('audio');
+      audio.play().catch(function(){});
+    }else{
+      if(audio.paused) audio.play().catch(function(){}); else audio.pause();
+    }
+  }
+  function flashTarget(sel){
+    var target = document.querySelector(sel);
+    if(!target) return;
+    target.scrollIntoView({behavior:'smooth', block:'center'});
+    target.classList.remove('is-flash');
+    void target.offsetWidth;
+    target.classList.add('is-flash');
+    setTimeout(function(){ target.classList.remove('is-flash'); }, 1900);
+  }
+
+  document.querySelectorAll('.plush-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      var href = btn.getAttribute('href') || '';
+      var targetSel = btn.getAttribute('data-target');
+      var audioSrc = btn.getAttribute('data-audio');
+      var dataHref = btn.getAttribute('data-href');
+      var toastMsg = btn.getAttribute('data-toast');
+
+      if(toastMsg){ e.preventDefault(); playButtonState(btn, function(){ showToast(toastMsg); }); return; }
+      if(dataHref){ e.preventDefault(); playButtonState(btn, function(){ setTimeout(function(){ window.location.href = dataHref; }, 180); }); return; }
+      if(targetSel){ e.preventDefault(); playButtonState(btn, function(){ if(audioSrc){ toggleMini(audioSrc, targetSel.replace('#','')); } flashTarget(targetSel); }); return; }
+      if(href && href.charAt(0) === '#'){ e.preventDefault(); playButtonState(btn, function(){ flashTarget(href); }); }
+    });
+  });
+
+  var toastTimer;
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold:.08});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{ reveals.forEach(function(el){ el.classList.add('show'); }); }
+})();
+</script>
+</body>
+</html>
