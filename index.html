@@ -148,6 +148,7 @@
   .file-item .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
   .mini-btn{display:inline-block;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#fffaf3,#f9d9c8);border:2px solid #fff;font-family:var(--font-cute);font-weight:800;font-size:12px;color:#6a3a2f;box-shadow:0 4px 0 #dfa38a;cursor:pointer}
   .mini-btn:hover{transform:translateY(-2px);text-decoration:none}
+  .mini-btn.ghost{background:#fff;box-shadow:0 4px 0 rgba(224,170,145,.25)}
 
   .wx-layout{display:grid;grid-template-columns:minmax(330px,390px) 1fr;gap:44px;align-items:start}
   .phone-shell{position:relative;isolation:isolate;width:100%;max-width:375px;margin:0 auto;padding:15px;border:none;background:transparent;border-radius:48px}
@@ -353,7 +354,7 @@
 
   <section id="interview" class="section reveal">
     <h2><span class="sec-key"><svg><use href="#key-mic"/></svg></span>人物采访 · 开箱</h2>
-    <p class="desc">3段采访视频。采访音频不在本板块重复展示，统一在上方文本对应位置原地播放；统一告知录音见“方法与声明”。</p>
+    <p class="desc">3段采访视频 + 1段统一告知录音。采访音频不再在本板块重复展示，统一在上方文本对应位置原地播放。</p>
 
     <details class="fold" open>
       <summary>采访提纲与提问逻辑（对应问卷 Q1—Q11）</summary>
@@ -364,6 +365,16 @@
       <p><strong>AI工具（Q7）：</strong>用过豆包/Kimi/淘宝问问算划算吗？准吗？不用是没听过、不会用还是没必要？</p>
       <p><strong>自评与假性理性（Q11/Q8）：</strong>你觉得自己冲动/混合/理性？理性主要做到哪一点？有没有没算清就下单？理性分1—10打几分？</p>
       <p><strong>收尾：</strong>下次最想改掉什么习惯？最希望平台/工具帮什么？想对“凑单上头”的自己说什么？</p>
+    </details>
+
+    <details class="fold" id="consent">
+      <summary>采访前统一告知与伦理说明（录音留痕）</summary>
+      <div class="cite-row" style="margin:10px 0 14px">
+        <span class="cite-text">采访前统一告知录音：</span>
+        <audio controls preload="none" src="media/audio/consent-notice.mp3"></audio>
+      </div>
+      <p>“我们正在做新闻采访与写作课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
+      <p>露脸者：口头同意 + 书面/电子同意截图。匿名者：只录声音、用化名、不出现可识别信息，必要时变声。原始音视频与同意记录随光盘提交。</p>
     </details>
 
     <div class="grid3" id="videoGrid"></div>
@@ -403,7 +414,7 @@
       </table>
     </div>
 
-    <p class="desc" style="margin-top:22px">下面这些数据文件与可视化网站使用的数据完全一致，如果你已经下载过，可不必重复下载。这里只提供下载按钮，不提供在线浏览。</p>
+    <p class="desc" style="margin-top:22px">下面这些数据文件与可视化网站使用的数据完全一致，如果你已经下载过，可不必重复下载。这里先展开说明，需要再点下载。</p>
     <div class="file-list">
       <details class="file-item">
         <summary>原始问卷源数据 raw.xlsx</summary>
@@ -412,6 +423,7 @@
           <p>用途：核对样本构成、清洗前后数量、各题频数。公开传播前建议自行脱敏 IP。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/raw.xlsx" download>下载 raw.xlsx</a>
+            <a class="mini-btn ghost" href="dashboard.html#fig1">在看板中查看样本图</a>
           </div>
         </div>
       </details>
@@ -422,6 +434,7 @@
           <p>100份有效样本 + 22份剔除原因（矩阵直线），与看板“有效样本100、有效率82.0%”对应。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/clean_result.xlsx" download>下载 clean_result.xlsx</a>
+            <a class="mini-btn ghost" href="dashboard.html#overview">在看板中查看关键数字</a>
           </div>
         </div>
       </details>
@@ -430,9 +443,10 @@
         <summary>调查数据支撑材料（新闻版）report_news.docx</summary>
         <div class="file-body">
           <p>含调查概况、样本构成、主要发现、数据如何支撑采访与写作、事实核查要点、报道边界。</p>
-          <p>与看板图1—图11、本页文本阐释口径一致。</p>
+          <p>不含另一门课程封面；与看板图1—图11、本页文本阐释口径一致。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/report_news.docx" download>下载 report_news.docx</a>
+            <a class="mini-btn ghost" href="dashboard.html">打开数据看板</a>
           </div>
         </div>
       </details>
@@ -441,6 +455,7 @@
         <summary>样本清洗与核验说明 clean_log.html</summary>
         <div class="file-body">
           <p>记录原始122份、剔除22份矩阵直线、有效100份、有效率82.0%的清洗口径。</p>
+          <p>如果仓库里没有这个文件，此下载会404，可先不传。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/clean_log.html" download>下载 clean_log.html</a>
           </div>
@@ -479,9 +494,14 @@
       <div>
         <div class="article" style="margin-top:0">
           <h3>发布入口与二维码</h3>
-          <p style="font-size:14px;color:#5b4036">公众号完整版包含5张自绘静态图、图注与参考文献；本网站作为其多媒体延伸，提供采访视频、现场影像与交互看板。</p>
+          <p style="font-size:14px;color:#5b4036">公众号完整版包含5张自绘静态图、图注与参考文献；本网站作为其多媒体延伸，提供采访音视频、现场影像与交互看板。</p>
           <p style="margin:12px 0;display:flex;gap:14px;flex-wrap:wrap">
-            <a class="plush-btn" href="#" data-toast="公众号发布后，把这里替换为推送链接；当前请用二维码或阅读原文"><span class="felt-icon"><svg><use href="#key-note"/></svg></span><span class="plush-label">公众号推送链接（发布后替换）</span><span class="spark">✨</span></a>
+            <!-- 发布后请把 href 替换为公众号正式推送链接：https://mp.weixin.qq.com/s/xxxx -->
+            <a class="plush-btn" href="https://v.xiumius.cn/board/v6/2xbPIB/1vrYeo" target="_blank" rel="noopener">
+              <span class="felt-icon"><svg><use href="#key-note"/></svg></span>
+              <span class="plush-label">打开公众号推送（秀米预览）</span>
+              <span class="spark">✨</span>
+            </a>
           </p>
           <div class="wx-qr">
             <div class="qr-box">二维码占位<br>上传 wechat-qr.jpg</div>
@@ -491,9 +511,9 @@
 
         <details class="fold" open>
           <summary>公众号与网站如何分工（编辑说明）</summary>
-          <p><strong>公众号：</strong>承担移动端完整阅读与5张静态图表，只做数据分析，不放采访内容与化名，适合转发、收藏、评论。</p>
+          <p><strong>公众号：</strong>承担移动端完整阅读与5张静态图表，适合转发、收藏、评论。</p>
           <p><strong>网站文本阐释：</strong>把长文拆成“论点骨架”，每节末尾用小动物按钮指向对应采访/数据，避免重复贴图。</p>
-          <p><strong>采访板块：</strong>只放采访视频，音频入口统一在文本对应位置原地播放，避免重复。</p>
+          <p><strong>采访板块：</strong>只放采访视频与统一告知录音，音频入口统一在文本对应位置原地播放，避免重复。</p>
           <p><strong>数据板块：</strong>只放交互看板入口、宏观—微观对照表与数据说明，不再重复5张静态图。</p>
         </details>
       </div>
@@ -514,34 +534,21 @@
           <tr><td>音频 B</td><td>小兰（四川师范大学学生，化名）</td><td>音频02</td><td>最近一次凑单买了什么、最后闲置了吗</td></tr>
           <tr><td>音频 C</td><td>小孙（四川师范大学学生，化名）</td><td>音频03</td><td>最后悔的一件凑单品/如果重来怎么改</td></tr>
           <tr><td>音频 D</td><td>小伍（四川师范大学学生，化名）</td><td>音频04</td><td>“假性理性”深访/金句/下次最想改的习惯</td></tr>
-          <tr><td>统一告知</td><td>非受访者</td><td>consent-notice.mp3</td><td>新闻采访与写作说明、匿名选项、知情同意</td></tr>
+          <tr><td>统一告知</td><td>非受访者</td><td>consent-notice.mp3</td><td>新闻采访与写作课程说明、匿名选项、知情同意</td></tr>
         </table>
       </div>
     </details>
-
-    <details class="fold">
-      <summary>采访前统一告知与伦理说明（录音留痕）</summary>
-      <div class="cite-row" style="margin:10px 0 14px">
-        <span class="cite-text">采访前统一告知录音：</span>
-        <audio controls preload="none" src="media/audio/consent-notice.mp3"></audio>
-      </div>
-      <p>“我们正在做新闻采访与写作课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
-      <p>露脸者：口头同意 + 书面/电子同意截图。匿名者：只录声音、用化名、不出现可识别信息，必要时变声。原始音视频与同意记录随光盘提交。</p>
-    </details>
-
     <details class="fold">
       <summary>事实核查与新闻规范</summary>
       <p>① 统一写“100份有效样本”“样本中”“便利抽样”，不写“全国大学生普遍”；② 57%是样本后悔比例，不写“多数大学生都后悔”；③ 回归写“控制其他变量后显著相关”，不写“导致”；④ 国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报；⑤ 采访引语回访确认，受访者统一使用化名（小李、小蒋、小宗；小蒲、小兰、小孙、小伍），匿名身份统一表述为四川师范大学学生；⑥ 快递面单与订单截图脱敏，不出现姓名、学校、手机号、地址。</p>
     </details>
-
     <details class="fold">
       <summary>AI工具使用声明</summary>
       <p>本作品使用AI工具辅助选题讨论、提纲整理、代码调试、图表生成辅助与文字校对；新闻采访、拍摄录音、事实核查、引语确认、内容判断与最终作品由作者独立完成。未使用AI生成受访者、配音或虚构引语。问卷数据真实回收，二手数据均标注来源与口径。</p>
     </details>
-
     <details class="fold">
       <summary>数据支撑材料说明</summary>
-      <p>本新闻作品引用一份围绕2026双十一大学生购买决策的问卷调查（有效样本100份）作为数据支撑；该调查同时用于方法训练。新闻作品独立完成数据分析、采访、写作、音视频制作与网页呈现，仅引用其问卷数据与统计结果，不将原调查材料作为新闻作品主体提交。</p>
+      <p>本新闻作品引用一份围绕2026双十一大学生购买决策的问卷调查（有效样本100份）作为数据支撑；该调查同时用于课程方法训练。新闻作品独立完成采访、写作、音视频制作与网页呈现，仅引用其问卷数据与统计结果，不将原课程报告作为新闻作品主体提交。</p>
     </details>
   </section>
 
