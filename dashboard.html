@@ -122,6 +122,9 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1f2a44;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  .back-plush{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#fffaf3,#f9d9c8);border:2px solid #fff;color:#6a3a2f !important;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 0 0 2px #f7c8bb,0 6px 0 #dfa38a;transition:transform .18s ease}
+  .back-plush:hover{transform:translateY(-2px);text-decoration:none}
+
   @media (max-width:860px){
     .cards{grid-template-columns:repeat(2,1fr)}
     .link-grid{grid-template-columns:1fr}
@@ -160,7 +163,7 @@
       宏观权威数据互证见融合报道专题页与推文正文。
     </p>
     <div class="hero-links">
-      <a href="index.html#data">← 返回融合报道·可视化数据</a>
+      <a class="back-plush" href="index.html#data">🐰 返回融合报道·可视化数据</a>
       <a href="#overview">关键数字</a>
       <a href="#fig1">问卷图表</a>
       <a href="#data">数据文件</a>
@@ -185,7 +188,7 @@
 
 <nav class="topnav">
   <div class="wrap">
-    <a href="index.html#data">← 专题页·数据</a>
+    <a class="back-plush" href="index.html#data">🐰 专题页·数据</a>
     <a href="#overview">关键数字</a>
     <a href="#fig1">图1 样本构成</a>
     <a href="#fig2">图2 列清单</a>
@@ -312,7 +315,7 @@
       <div class="close-row"><button class="close-btn" id="rdClose">收起详情</button></div>
     </div>
     <p class="note">自绘；数据源：问卷Q10，N=100。五维均值：囤货周期用完3.49、加购物车冷静3.39、规则复杂放弃3.32、限时稀缺加快3.19、先算单价凑单3.16。整体看是“理性侧与冲动侧并存”。点击圆点可看题目、均值与相关主题命中对比。</p>
-    <p class="note"><a href="index.html#data">← 返回融合报道·可视化数据</a> ｜ <a href="#overview">回到本页关键数字</a></p>
+    <p class="note"><a class="back-plush" href="index.html#data">🐼 返回融合报道·可视化数据</a> ｜ <a href="#overview">回到本页关键数字</a></p>
   </section>
 
   <section id="fig10" class="chart-card">
@@ -323,6 +326,7 @@
       <div class="cluster"><h4>氛围冲动型</h4><div class="big">14人</div><small>RI均值 2.60｜查价2.86｜凑单2.14｜不后悔1.86｜规则复杂2.43</small></div>
     </div>
     <p class="note">自绘；数据源：数据支撑材料10.3，KMeans(random_state=42, n_init=10)。高指数组并非最不后悔，中指数组最少凑单、最不后悔。</p>
+    <p class="note"><a class="back-plush" href="index.html#data">🐼 返回融合报道·可视化数据</a></p>
   </section>
 
   <section id="fig11" class="chart-card">
@@ -333,18 +337,27 @@
     </div>
     <div id="semanticChart"></div>
     <p class="note">自绘；数据源：数据支撑材料第九章。问卷在比价、凑单、AI三维各命中6次；公开报告语料集中于凑单（5）与AI（3），比价核验为0。</p>
+    <p class="note"><a class="back-plush" href="index.html#data">🐼 返回融合报道·可视化数据</a></p>
   </section>
 
   <section id="data" class="section">
     <h2>数据文件</h2>
-    <p class="sub">以下链接均指向本新闻仓库；原始数据与新闻版数据支撑材料可直接下载。</p>
+    <p class="sub">
+      以下文件与本可视化网站使用的数据完全一致，如果你已经下载过，可不必重复下载。
+      所有链接均为直接下载，不提供在线浏览。
+    </p>
     <div class="link-grid">
-      <a href="data/raw.xlsx" target="_blank" rel="noopener">原始问卷源数据<small>data/raw.xlsx</small></a>
-      <a href="data/clean_result.xlsx" target="_blank" rel="noopener">有效样本核验表<small>data/clean_result.xlsx</small></a>
-      <a href="data/report_news.docx" target="_blank" rel="noopener">调查数据支撑材料（新闻版）<small>data/report_news.docx</small></a>
-      <a href="https://github.com/liuyu0824-rdb/double11-news/tree/main/data" target="_blank" rel="noopener">打开 data 文件夹<small>如文件未改名，可在此直接下载</small></a>
+      <a href="data/raw.xlsx" download="raw.xlsx">
+        原始问卷源数据<small>data/raw.xlsx</small>
+      </a>
+      <a href="data/clean_result.xlsx" download="clean_result.xlsx">
+        有效样本核验表<small>data/clean_result.xlsx</small>
+      </a>
+      <a href="data/report_news.docx" download="report_news.docx">
+        调查数据支撑材料（新闻版）<small>data/report_news.docx</small>
+      </a>
     </div>
-    <p class="note"><a class="btn" href="index.html#data">← 返回融合报道·可视化数据</a></p>
+    <p class="note"><a class="back-plush" href="index.html#data">🐰 返回融合报道·可视化数据</a></p>
   </section>
 
   <section id="survey" class="section">
@@ -372,7 +385,7 @@
   <div class="wrap">
     <p>2026双十一大学生购买决策数据看板（新闻版）｜有效样本 N=100</p>
     <p>看板地址：<a href="https://liuyu0824-rdb.github.io/double11-news/dashboard.html" target="_blank" rel="noopener">https://liuyu0824-rdb.github.io/double11-news/dashboard.html</a></p>
-    <p>专题页：<a href="index.html#data">返回融合报道·可视化数据</a></p>
+    <p>专题页：<a class="back-plush" href="index.html#data">🐰 返回融合报道·可视化数据</a></p>
   </div>
 </footer>
 
@@ -439,7 +452,6 @@
   }
   renderStack();
 
-  // 语义主题
   function renderSemantic(){
     var data = [
       {name:'比价核验',survey:6,report:0},{name:'凑单满减',survey:6,report:5},{name:'限时氛围',survey:2,report:0},
@@ -457,7 +469,6 @@
   }
   renderSemantic();
 
-  // Q10 雷达交互
   var radarItems = [
     {label:'囤货周期用完', value:3.49, q:'Q10-4 我囤的日用消耗品，基本都能在正常周期内用完', polarity:'计划性（理性正向）', theme:'囤货使用', themeHits:{survey:4, report:0}, note:'得分最高，说明多数人认为囤货可在周期内消耗完，构成理性侧支撑。'},
     {label:'加购物车冷静', value:3.39, q:'Q10-5 下单前我会把商品加购物车放几天，冷静后再决定', polarity:'冷静期（理性正向）', theme:'理性自评', themeHits:{survey:2, report:0}, note:'冷静期策略得分第二，延迟决策是理性侧主要动作。'},
@@ -528,6 +539,27 @@
 
   renderRadar();
   setTimeout(animateWidths, 150);
+
+  var toastTimer;
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  document.querySelectorAll('a.back-plush').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var href = link.getAttribute('href') || '';
+      if(href.indexOf('index.html#data') === 0){
+        e.preventDefault();
+        showToast('已返回「融媒体报道可视化数据展示」区域');
+        setTimeout(function(){ window.location.href = href; }, 700);
+      }
+    });
+  });
 })();
 </script>
 </body>
