@@ -341,4 +341,194 @@
     <div class="link-grid">
       <a href="data/raw.xlsx" target="_blank" rel="noopener">原始问卷源数据<small>data/raw.xlsx</small></a>
       <a href="data/clean_result.xlsx" target="_blank" rel="noopener">有效样本核验表<small>data/clean_result.xlsx</small></a>
-      <a href="data/report_news.docx" target="_blank" rel="noopener">调查数据支撑材料（新闻版）<small>data/report_news
+      <a href="data/report_news.docx" target="_blank" rel="noopener">调查数据支撑材料（新闻版）<small>data/report_news.docx</small></a>
+      <a href="https://github.com/liuyu0824-rdb/double11-news/tree/main/data" target="_blank" rel="noopener">打开 data 文件夹<small>如文件未改名，可在此直接下载</small></a>
+    </div>
+    <p class="note"><a class="btn" href="index.html#data">← 返回融合报道·可视化数据</a></p>
+  </section>
+
+  <section id="survey" class="section">
+    <h2>问卷入口</h2>
+    <p class="sub">问卷星活动 ID：wULoCot。</p>
+    <p><a class="btn" href="https://v.wjx.cn/vm/wULoCot.aspx" target="_blank" rel="noopener">进入问卷</a></p>
+    <details class="embed-box">
+      <summary>在页面内嵌入问卷</summary>
+      <div class="wjx-embed">
+        <iframe class="wjx" src="https://v.wjx.cn/vm/wULoCot.aspx?source=iframe" title="大学生双十一购买决策调查问卷"></iframe>
+      </div>
+    </details>
+  </section>
+
+  <section class="section">
+    <h2>口径与边界</h2>
+    <div class="boundary">
+      便利抽样、IP以四川/成都为主；大二80人、女生79人；有效N=100；全部为自报横断面单选，不能作因果推断；RI为探索性合成指标（Cronbach α=0.243），仅用于分组与交叉，不作个体诊断。宏观社零、平台战报与第三方报告的口径互证见融合报道专题页与推文正文。
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>2026双十一大学生购买决策数据看板（新闻版）｜有效样本 N=100</p>
+    <p>看板地址：<a href="https://liuyu0824-rdb.github.io/double11-news/dashboard.html" target="_blank" rel="noopener">https://liuyu0824-rdb.github.io/double11-news/dashboard.html</a></p>
+    <p>专题页：<a href="index.html#data">返回融合报道·可视化数据</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  function animateWidths(){
+    document.querySelectorAll('.hbar-fill').forEach(function(el){
+      var target = el.getAttribute('data-target');
+      requestAnimationFrame(function(){ el.style.width = target + '%'; });
+    });
+    document.querySelectorAll('.seg').forEach(function(el){
+      var target = el.getAttribute('data-target');
+      requestAnimationFrame(function(){ el.style.width = target + '%'; });
+    });
+  }
+  function renderBars(containerId, data, color){
+    var max = Math.max.apply(null, data.map(function(d){ return d.value; }));
+    var html = '';
+    data.forEach(function(d){
+      var w = d.value / max * 100;
+      html += '<div class="hbar"><div class="hbar-label">' + d.label + '</div>';
+      html += '<div class="hbar-track"><div class="hbar-fill" data-target="' + w + '" style="background:' + color + '" title="' + d.label + '：' + d.value + '%">' + d.value + '%</div></div></div>';
+    });
+    document.getElementById(containerId).innerHTML = html;
+  }
+  function renderSample(){
+    function box(title, items, color){
+      var max = Math.max.apply(null, items.map(function(d){ return d.value; }));
+      var rows = '';
+      items.forEach(function(d){
+        var w = d.value / max * 100;
+        rows += '<div class="hbar" style="grid-template-columns:70px 1fr"><div class="hbar-label" style="font-size:13px">' + d.label + '</div>';
+        rows += '<div class="hbar-track" style="height:22px"><div class="hbar-fill" data-target="' + w + '" style="background:' + color + ';font-size:11px" title="' + d.label + '：' + d.value + '人">' + d.value + '</div></div></div>';
+      });
+      return '<div class="sample-box"><h4>' + title + '</h4>' + rows + '</div>';
+    }
+    var html = '';
+    html += box('年级', [{label:'大一',value:14},{label:'大二',value:80},{label:'大三',value:5},{label:'大四',value:1}], 'linear-gradient(90deg,#2f6fed,#6b9bf5)');
+    html += box('性别', [{label:'女生',value:79},{label:'男生',value:21}], 'linear-gradient(90deg,#12b5b0,#6b9bf5)');
+    html += box('月生活费', [{label:'1500以下',value:25},{label:'1500-1999',value:50},{label:'2000-2499',value:18},{label:'2500-2999',value:5},{label:'3000+',value:2}], 'linear-gradient(90deg,#e0a800,#f4c95d)');
+    document.getElementById('sampleChart').innerHTML = html;
+  }
+  renderSample();
+  renderBars('q1Chart',[{label:'一定会列清单',value:11},{label:'大致有想法',value:48},{label:'基本不列',value:23},{label:'完全不列',value:18}],'linear-gradient(90deg,#2f6fed,#6b9bf5)');
+  renderBars('q2Chart',[{label:'每次都查',value:7},{label:'偶尔/基本不查',value:67},{label:'从不查',value:26}],'linear-gradient(90deg,#12b5b0,#6b9bf5)');
+  renderBars('q6Chart',[{label:'历史价格',value:35},{label:'跨平台比价',value:31},{label:'主播最低价',value:9},{label:'其他',value:25}],'linear-gradient(90deg,#2f6fed,#12b5b0)');
+  renderBars('q8Chart',[{label:'经常后悔',value:8},{label:'偶尔后悔',value:49},{label:'很少后悔',value:33},{label:'从不后悔',value:10}],'linear-gradient(90deg,#d9534f,#e0a800)');
+  renderBars('q9Chart',[{label:'真实买家评价',value:56},{label:'其他类型',value:44}],'linear-gradient(90deg,#7b61ff,#2f6fed)');
+  renderBars('q11Chart',[{label:'冲动型',value:14},{label:'混合型',value:66},{label:'理性型',value:20}],'linear-gradient(90deg,#e0a800,#2f6fed)');
+
+  function renderStack(){
+    var data = [{label:'冲动型',low:6,high:8,total:14},{label:'混合型',low:26,high:40,total:66},{label:'理性型',low:6,high:14,total:20}];
+    var max = 66;
+    var html = '';
+    data.forEach(function(d){
+      html += '<div class="stack-row"><div class="stack-label">' + d.label + '</div><div class="stack-track">';
+      if(d.low > 0) html += '<div class="seg low" data-target="' + (d.low/max*100) + '">' + d.low + '</div>';
+      if(d.high > 0) html += '<div class="seg high" data-target="' + (d.high/max*100) + '">' + d.high + '</div>';
+      html += '</div><div class="stack-total">' + d.total + '人</div></div>';
+    });
+    document.getElementById('stackChart').innerHTML = html;
+  }
+  renderStack();
+
+  // 语义主题
+  function renderSemantic(){
+    var data = [
+      {name:'比价核验',survey:6,report:0},{name:'凑单满减',survey:6,report:5},{name:'限时氛围',survey:2,report:0},
+      {name:'囤货使用',survey:4,report:0},{name:'AI工具',survey:6,report:3},{name:'理性自评',survey:2,report:0}
+    ];
+    var max = 11, html='';
+    data.forEach(function(d){
+      var total = d.survey + d.report;
+      html += '<div class="stack-row"><div class="stack-label">' + d.name + '</div><div class="stack-track">';
+      if(d.survey>0) html += '<div class="seg survey" data-target="' + (d.survey/max*100) + '">' + d.survey + '</div>';
+      if(d.report>0) html += '<div class="seg report" data-target="' + (d.report/max*100) + '">' + d.report + '</div>';
+      html += '</div><div class="stack-total">' + total + '次</div></div>';
+    });
+    document.getElementById('semanticChart').innerHTML = html;
+  }
+  renderSemantic();
+
+  // Q10 雷达交互
+  var radarItems = [
+    {label:'囤货周期用完', value:3.49, q:'Q10-4 我囤的日用消耗品，基本都能在正常周期内用完', polarity:'计划性（理性正向）', theme:'囤货使用', themeHits:{survey:4, report:0}, note:'得分最高，说明多数人认为囤货可在周期内消耗完，构成理性侧支撑。'},
+    {label:'加购物车冷静', value:3.39, q:'Q10-5 下单前我会把商品加购物车放几天，冷静后再决定', polarity:'冷静期（理性正向）', theme:'理性自评', themeHits:{survey:2, report:0}, note:'冷静期策略得分第二，延迟决策是理性侧主要动作。'},
+    {label:'规则复杂放弃', value:3.32, q:'Q10-3 满减规则越复杂，我越容易放弃计算、直接按推荐买', polarity:'规则疲劳（冲动侧）', theme:'凑单满减', themeHits:{survey:6, report:5}, note:'规则越复杂越容易放弃计算，是放大冲动的关键机制；宏观报告也在讲“凑单退场”。'},
+    {label:'限时稀缺加快', value:3.19, q:'Q10-2 看到“限时”“仅剩最后几件”会让我加快下单', polarity:'冲动正向', theme:'限时氛围', themeHits:{survey:2, report:0}, note:'稀缺提示对样本有一定推动，但均值低于理性侧三项。'},
+    {label:'先算单价凑单', value:3.16, q:'Q10-1 我会先算清单价再决定是否凑单', polarity:'理性正向', theme:'比价核验/凑单满减', themeHits:{survey:6, report:0}, note:'先算单价得分最低，说明“知道该算”与“真的先算”仍有距离。'}
+  ];
+  function renderRadar(){
+    var W=640,H=450,cx=320,cy=225,R=140,n=radarItems.length;
+    function pt(i,val){ var ang=-Math.PI/2 + i*2*Math.PI/n; var r=R*val/5; return [cx+r*Math.cos(ang), cy+r*Math.sin(ang)]; }
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Q10雷达图">';
+    [1,2,3,4,5].forEach(function(level){
+      var pts=[]; for(var i=0;i<n;i++){ pts.push(pt(i,level).join(',')); }
+      svg += '<polygon points="'+pts.join(' ')+'" fill="none" stroke="#e6ebf5"/>';
+      var lp=pt(0,level); svg += '<text x="'+(cx+6)+'" y="'+(lp[1]+4)+'" font-size="10" fill="#98a2b3">'+level+'</text>';
+    });
+    for(var i=0;i<n;i++){
+      var p=pt(i,5); svg += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#e6ebf5"/>';
+      var lp2=pt(i,5.65); var anchor=Math.abs(lp2[0]-cx)<20?'middle':(lp2[0]>cx?'start':'end');
+      svg += '<text x="'+lp2[0]+'" y="'+(lp2[1]+4)+'" text-anchor="'+anchor+'" font-size="12" fill="#475467">'+radarItems[i].label+'</text>';
+    }
+    var poly=[]; radarItems.forEach(function(d,i){ poly.push(pt(i,d.value).join(',')); });
+    svg += '<polygon points="'+poly.join(' ')+'" fill="rgba(47,111,237,.18)" stroke="#2f6fed" stroke-width="2.5"/>';
+    radarItems.forEach(function(d,i){
+      var p=pt(i,d.value);
+      svg += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#12b5b0" stroke="#fff" stroke-width="2" data-key="'+i+'" tabindex="0"><title>'+d.label+'：'+d.value+'</title></circle>';
+      svg += '<text x="'+p[0]+'" y="'+(p[1]-11)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#162033">'+d.value.toFixed(2)+'</text>';
+    });
+    svg += '</svg>';
+    var wrap=document.getElementById('radarChart'); wrap.innerHTML=svg;
+    wrap.querySelectorAll('circle[data-key]').forEach(function(c){
+      c.addEventListener('click', function(e){
+        e.stopPropagation();
+        openRadar(parseInt(c.getAttribute('data-key'),10));
+      });
+      c.addEventListener('keydown', function(e){
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openRadar(parseInt(c.getAttribute('data-key'),10)); }
+      });
+    });
+    wrap.addEventListener('click', function(e){
+      if(!e.target.closest('circle[data-key]')) closeRadar();
+    });
+  }
+  function openRadar(i){
+    var d=radarItems[i], box=document.getElementById('radarDetail');
+    document.getElementById('rdTitle').textContent = d.label + ' ｜ ' + d.value.toFixed(2) + ' / 5';
+    document.getElementById('rdMeta').textContent = '题目：' + d.q + ' ｜ 语义极性：' + d.polarity + ' ｜ 主题：' + d.theme;
+    var max = 5;
+    var html = '<div class="mini-bar"><span>该维度均值</span><div class="mini-track"><div class="mini-fill" style="width:'+(d.value/max*100)+'%"></div></div><b>'+d.value.toFixed(2)+'</b></div>';
+    html += '<div class="mini-bar"><span>问卷题项主题命中</span><div class="mini-track"><div class="mini-fill" style="width:'+Math.min(d.themeHits.survey/6*100,100)+'%"></div></div><b>'+d.themeHits.survey+'次</b></div>';
+    html += '<div class="mini-bar"><span>公开报告主题命中</span><div class="mini-track"><div class="mini-fill" style="background:linear-gradient(90deg,#e0a800,#f4c95d);width:'+Math.min(d.themeHits.report/6*100,100)+'%"></div></div><b>'+d.themeHits.report+'次</b></div>';
+    html += '<p class="note" style="margin-top:8px">'+d.note+'</p>';
+    document.getElementById('rdBars').innerHTML = html;
+    box.classList.add('open');
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  function closeRadar(){
+    document.getElementById('radarDetail').classList.remove('open');
+  }
+  document.getElementById('rdClose').addEventListener('click', closeRadar);
+  document.addEventListener('click', function(e){
+    var box = document.getElementById('radarDetail');
+    if(!box.classList.contains('open')) return;
+    if(e.target.closest('#radarDetail') || e.target.closest('#radarChart')) return;
+    closeRadar();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeRadar(); });
+
+  renderRadar();
+  setTimeout(animateWidths, 150);
+})();
+</script>
+</body>
+</html>
