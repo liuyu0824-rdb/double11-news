@@ -56,6 +56,8 @@
   .plush-btn.is-pressing .felt-icon{animation:iconPress .5s ease forwards}
   .plush-btn.is-played .felt-icon{animation:iconHappy .9s ease}
   .plush-btn.is-played .spark{opacity:1;transform:scale(1) rotate(12deg)}
+  .plush-btn.audio-done{background-image:var(--noise),linear-gradient(180deg,#f0fff5,#cdebd8);box-shadow:0 0 0 2px #a7d8b5,0 0 12px 6px rgba(240,255,245,.95),0 8px 0 #8cc79d,0 14px 22px rgba(70,120,90,.18),inset 0 2px 6px #fff}
+  .plush-btn.audio-done .plush-label{color:#246b3f}
   @keyframes iconPress{0%{transform:scale(1) rotate(0)}45%{transform:scale(.84) rotate(-10deg) translateY(2px)}100%{transform:scale(1.08) rotate(5deg)}}
   @keyframes iconHappy{0%{transform:scale(1)}30%{transform:scale(1.18) rotate(-8deg) translateY(-4px)}60%{transform:scale(1.05) rotate(6deg)}100%{transform:scale(1)}}
   .plush-btn.small{padding:7px 13px 7px 8px;font-size:12px;border-radius:16px;border-width:3px}
@@ -96,6 +98,7 @@
 
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 30px}
   .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 30px}
+  #audioGrid{display:none!important}
   .media-card{border-radius:28px;transition:transform .25s ease}
   .media-card:hover{transform:translateY(-5px) rotate(-.4deg)}
   .media-card::before{inset:-12px;border-radius:40px;filter:url(#fluffy-soft);box-shadow:0 0 0 3px #fffaf3,0 0 0 8px rgba(247,200,187,.42),0 11px 0 rgba(224,170,145,.26),0 18px 30px rgba(146,95,70,.14)}
@@ -145,7 +148,6 @@
   .file-item .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
   .mini-btn{display:inline-block;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#fffaf3,#f9d9c8);border:2px solid #fff;font-family:var(--font-cute);font-weight:800;font-size:12px;color:#6a3a2f;box-shadow:0 4px 0 #dfa38a;cursor:pointer}
   .mini-btn:hover{transform:translateY(-2px);text-decoration:none}
-  .mini-btn.ghost{background:#fff;box-shadow:0 4px 0 rgba(224,170,145,.25)}
 
   .wx-layout{display:grid;grid-template-columns:minmax(330px,390px) 1fr;gap:44px;align-items:start}
   .phone-shell{position:relative;isolation:isolate;width:100%;max-width:375px;margin:0 auto;padding:15px;border:none;background:transparent;border-radius:48px}
@@ -284,7 +286,7 @@
 
   <section id="text" class="section reveal">
     <h2><span class="sec-key"><svg><use href="#key-book"/></svg></span>文本阐释</h2>
-    <p class="desc">以文字搭骨架：回答“为什么理性比价会败给凑单”。点击小动物按钮，可跳到对应采访或展开音频。</p>
+    <p class="desc">以文字搭骨架：回答“为什么理性比价会败给凑单”。点击小动物按钮，音频原地播放，视频跳到对应采访。</p>
 
     <div class="lead">
       <span class="pin" aria-hidden="true">🧷</span>
@@ -303,7 +305,8 @@
       <p>更值得看的是自我标签与行为测量的背离：自评“理性型”20人中，6人客观理性指数低于中位数，占30.0%，构成“假性理性”；自评“冲动型”14人中，8人理性指数不低于中位数，占57.1%。理性不是贴标签，得看有没有预算前置、查价动作和冷静期。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：为什么知道比价却不列清单？</span>
-        <a class="plush-btn small" href="#audio-1" data-target="#audio-1" data-audio="media/audio/interview-1.mp3"><span class="felt-icon"><svg><use href="#felt-bunny"/></svg></span><span class="plush-label">听受访者A音频01</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-1" data-target="#audio-1" data-audio="media/audio/interview-1.mp3"><span class="felt-icon"><svg><use href="#felt-bunny"/></svg></span><span class="plush-label">听小蒲音频01</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#video-1" data-target="#video-1"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看小李视频01</span><span class="spark">✨</span></a>
         <span class="mini-player" data-player-for="audio-1"></span>
       </div>
     </article>
@@ -314,8 +317,8 @@
       <p>Q10矩阵中，“满减规则越复杂，我越容易放弃计算、直接按推荐买”均值3.32，居前列。宏观侧，星图报告称“满减凑单大幅退场、官方直降”，但微观个体仍保留规则疲劳和行为惯性。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：最近一次凑单买了什么、最后闲置了吗？</span>
-        <a class="plush-btn small" href="#video-2" data-target="#video-2"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看受访者B开箱</span><span class="spark">✨</span></a>
-        <a class="plush-btn small" href="#audio-2" data-target="#audio-2" data-audio="media/audio/interview-2.mp3"><span class="felt-icon"><svg><use href="#felt-cat"/></svg></span><span class="plush-label">听音频02</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#video-2" data-target="#video-2"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看小蒋开箱02</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-2" data-target="#audio-2" data-audio="media/audio/interview-2.mp3"><span class="felt-icon"><svg><use href="#felt-cat"/></svg></span><span class="plush-label">听小兰音频02</span><span class="spark">✨</span></a>
         <span class="mini-player" data-player-for="audio-2"></span>
       </div>
     </article>
@@ -325,8 +328,8 @@
       <p>购后“经常/偶尔后悔、觉得花超了”合计57.0%。单变量看，查价频率与后悔呈正向关联（r=0.226，p=0.024），按编码方向是“越不查价、越不后悔”，与常识相反。但多元回归控制凑单后，查价不再显著（b=0.045，p=0.628），规则复杂放弃也不显著（b=-0.030，p=0.734），只有凑单频率显著（b=0.497，p&lt;0.001）：越不为凑单买不需要的东西，越少后悔。查价只是表面背锅，凑单才是后悔的主要驱动。横断面数据不能判定因果，但机制方向清楚。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：最后悔的一件凑单品是什么？如果重来怎么改？</span>
-        <a class="plush-btn small" href="#audio-3" data-target="#audio-3" data-audio="media/audio/interview-3.mp3"><span class="felt-icon"><svg><use href="#felt-fox"/></svg></span><span class="plush-label">听受访者C音频03</span><span class="spark">✨</span></a>
-        <a class="plush-btn small" href="#audio-4" data-target="#audio-4" data-audio="media/audio/interview-4.mp3"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">听匿名音频04</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-3" data-target="#audio-3" data-audio="media/audio/interview-3.mp3"><span class="felt-icon"><svg><use href="#felt-fox"/></svg></span><span class="plush-label">听小孙音频03</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-4" data-target="#audio-4" data-audio="media/audio/interview-4.mp3"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">听小伍音频04</span><span class="spark">✨</span></a>
         <span class="mini-player" data-player-for="audio-3"></span>
         <span class="mini-player" data-player-for="audio-4"></span>
       </div>
@@ -338,7 +341,7 @@
       <p>语义主题对照也显示：问卷语料在比价核验、凑单满减、AI工具三维各命中6次；公开报告语料集中于凑单满减（5）与AI工具（3），比价核验为0。宏观叙事已转向“规则退场与AI热点”，微观个体仍以比价核验应对大促。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：你用过AI算划不划算吗？信吗？</span>
-        <a class="plush-btn small" href="#video-3" data-target="#video-3"><span class="felt-icon"><svg><use href="#felt-koala"/></svg></span><span class="plush-label">看受访者C视频03</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#video-3" data-target="#video-3"><span class="felt-icon"><svg><use href="#felt-koala"/></svg></span><span class="plush-label">看小宗视频03</span><span class="spark">✨</span></a>
       </div>
     </article>
 
@@ -350,7 +353,7 @@
 
   <section id="interview" class="section reveal">
     <h2><span class="sec-key"><svg><use href="#key-mic"/></svg></span>人物采访 · 开箱</h2>
-    <p class="desc">3段视频 + 4段采访音频 + 1段统一告知录音。点击上方小动物按钮会滚动到这里，并高亮对应卡片、弹出定位提示。</p>
+    <p class="desc">3段采访视频。采访音频不在本板块重复展示，统一在上方文本对应位置原地播放；统一告知录音见“方法与声明”。</p>
 
     <details class="fold" open>
       <summary>采访提纲与提问逻辑（对应问卷 Q1—Q11）</summary>
@@ -363,18 +366,7 @@
       <p><strong>收尾：</strong>下次最想改掉什么习惯？最希望平台/工具帮什么？想对“凑单上头”的自己说什么？</p>
     </details>
 
-    <details class="fold" id="consent">
-      <summary>采访前统一告知与伦理说明（录音留痕）</summary>
-      <div class="cite-row" style="margin:10px 0 14px">
-        <span class="cite-text">采访前统一告知录音：</span>
-        <audio controls preload="none" src="media/audio/consent-notice.mp3"></audio>
-      </div>
-      <p>“我们正在做新闻采访与写作课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
-      <p>露脸者：口头同意 + 书面/电子同意截图。匿名者：只录声音、用化名、不出现可识别信息，必要时变声。原始音视频与同意记录随光盘提交。</p>
-    </details>
-
     <div class="grid3" id="videoGrid"></div>
-    <div class="grid2" id="audioGrid" style="margin-top:28px"></div>
   </section>
 
   <section id="photos" class="section reveal">
@@ -411,7 +403,7 @@
       </table>
     </div>
 
-    <p class="desc" style="margin-top:22px">下面这些数据文件在“交互数据看板”里也有同款入口。这里先展开说明，需要再点下载，避免一点就下载或重复下载。</p>
+    <p class="desc" style="margin-top:22px">下面这些数据文件与可视化网站使用的数据完全一致，如果你已经下载过，可不必重复下载。这里只提供下载按钮，不提供在线浏览。</p>
     <div class="file-list">
       <details class="file-item">
         <summary>原始问卷源数据 raw.xlsx</summary>
@@ -420,7 +412,6 @@
           <p>用途：核对样本构成、清洗前后数量、各题频数。公开传播前建议自行脱敏 IP。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/raw.xlsx" download>下载 raw.xlsx</a>
-            <a class="mini-btn ghost" href="dashboard.html#fig1">在看板中查看样本图</a>
           </div>
         </div>
       </details>
@@ -431,7 +422,6 @@
           <p>100份有效样本 + 22份剔除原因（矩阵直线），与看板“有效样本100、有效率82.0%”对应。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/clean_result.xlsx" download>下载 clean_result.xlsx</a>
-            <a class="mini-btn ghost" href="dashboard.html#overview">在看板中查看关键数字</a>
           </div>
         </div>
       </details>
@@ -440,10 +430,9 @@
         <summary>调查数据支撑材料（新闻版）report_news.docx</summary>
         <div class="file-body">
           <p>含调查概况、样本构成、主要发现、数据如何支撑采访与写作、事实核查要点、报道边界。</p>
-          <p>不含另一门课程封面；与看板图1—图11、本页文本阐释口径一致。</p>
+          <p>与看板图1—图11、本页文本阐释口径一致。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/report_news.docx" download>下载 report_news.docx</a>
-            <a class="mini-btn ghost" href="dashboard.html">打开数据看板</a>
           </div>
         </div>
       </details>
@@ -452,7 +441,6 @@
         <summary>样本清洗与核验说明 clean_log.html</summary>
         <div class="file-body">
           <p>记录原始122份、剔除22份矩阵直线、有效100份、有效率82.0%的清洗口径。</p>
-          <p>如果仓库里没有这个文件，此下载会404，可先不传。</p>
           <div class="btn-row">
             <a class="mini-btn" href="data/clean_log.html" download>下载 clean_log.html</a>
           </div>
@@ -461,7 +449,7 @@
     </div>
 
     <div class="boundary">
-      边界：便利抽样、IP以四川/成都为主；大二80人、女生79人；有效N=100；全部为自报横断面单选，不能作因果推断；理性指数为探索性合成指标（Cronbach α=0.243），仅用于分组与交叉，不作个体诊断。国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报，口径不同仅作互证。
+      边界：便利抽样、IP以四川/成都为主；样本偏斜（大二80人、女生79人）；有效N=100；全部为自报横断面单选，不能作因果推断；理性指数为探索性合成指标（Cronbach α=0.243），仅用于分组与交叉，不作个体诊断。国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报，口径不同仅作互证。
     </div>
   </section>
 
@@ -491,10 +479,9 @@
       <div>
         <div class="article" style="margin-top:0">
           <h3>发布入口与二维码</h3>
-          <p style="font-size:14px;color:#5b4036">公众号完整版包含5张自绘静态图、图注与参考文献；本网站作为其多媒体延伸，提供采访音视频、现场影像与交互看板。</p>
+          <p style="font-size:14px;color:#5b4036">公众号完整版包含5张自绘静态图、图注与参考文献；本网站作为其多媒体延伸，提供采访视频、现场影像与交互看板。</p>
           <p style="margin:12px 0;display:flex;gap:14px;flex-wrap:wrap">
             <a class="plush-btn" href="#" data-toast="公众号发布后，把这里替换为推送链接；当前请用二维码或阅读原文"><span class="felt-icon"><svg><use href="#key-note"/></svg></span><span class="plush-label">公众号推送链接（发布后替换）</span><span class="spark">✨</span></a>
-            <a class="plush-btn" href="https://liuyu0824-rdb.github.io/double11-news/"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">本专题页</span><span class="spark">✨</span></a>
           </p>
           <div class="wx-qr">
             <div class="qr-box">二维码占位<br>上传 wechat-qr.jpg</div>
@@ -504,9 +491,9 @@
 
         <details class="fold" open>
           <summary>公众号与网站如何分工（编辑说明）</summary>
-          <p><strong>公众号：</strong>承担移动端完整阅读与5张静态图表，适合转发、收藏、评论。</p>
+          <p><strong>公众号：</strong>承担移动端完整阅读与5张静态图表，只做数据分析，不放采访内容与化名，适合转发、收藏、评论。</p>
           <p><strong>网站文本阐释：</strong>把长文拆成“论点骨架”，每节末尾用小动物按钮指向对应采访/数据，避免重复贴图。</p>
-          <p><strong>采访板块：</strong>只放人的声音、画面、现场照片与提纲，补足文章无法承载的细节。</p>
+          <p><strong>采访板块：</strong>只放采访视频，音频入口统一在文本对应位置原地播放，避免重复。</p>
           <p><strong>数据板块：</strong>只放交互看板入口、宏观—微观对照表与数据说明，不再重复5张静态图。</p>
         </details>
       </div>
@@ -519,26 +506,42 @@
       <summary>受访者与素材映射（发布前替换真实匿名信息）</summary>
       <div class="table-wrap" style="margin-top:8px">
         <table class="macro">
-          <tr><th>编号</th><th>匿名身份</th><th>素材</th><th>对应主题</th></tr>
-          <tr><td>A</td><td>某大二女生（化名，待填）</td><td>视频01、音频01</td><td>列清单/查价/为什么知道比价却不做</td></tr>
-          <tr><td>B</td><td>某大三男生（化名，待填）</td><td>视频02、音频02</td><td>凑单买了什么/闲置/账单后悔</td></tr>
-          <tr><td>C</td><td>某受访者/教师（化名，待填）</td><td>视频03、音频03</td><td>规则复杂/限时/AI工具/自评理性</td></tr>
-          <tr><td>D</td><td>匿名音频片段（待填）</td><td>音频04</td><td>“假性理性”深访/金句/下次最想改的习惯</td></tr>
-          <tr><td>E</td><td>统一告知（非受访者）</td><td>consent-notice.mp3</td><td>新闻采访与写作课程说明、匿名选项、知情同意</td></tr>
+          <tr><th>编号/素材</th><th>化名与匿名身份</th><th>素材</th><th>对应主题</th></tr>
+          <tr><td>视频 A</td><td>小李（四川师范大学学生，化名）</td><td>视频01</td><td>列清单/查价/为什么知道比价却不做</td></tr>
+          <tr><td>视频 B</td><td>小蒋（四川师范大学学生，化名）</td><td>视频02</td><td>凑单买了什么/闲置/账单后悔</td></tr>
+          <tr><td>视频 C</td><td>小宗（四川师范大学学生，化名）</td><td>视频03</td><td>规则复杂/限时/AI工具/自评理性</td></tr>
+          <tr><td>音频 A</td><td>小蒲（四川师范大学学生，化名）</td><td>音频01</td><td>为什么知道比价却不列清单/不查价</td></tr>
+          <tr><td>音频 B</td><td>小兰（四川师范大学学生，化名）</td><td>音频02</td><td>最近一次凑单买了什么、最后闲置了吗</td></tr>
+          <tr><td>音频 C</td><td>小孙（四川师范大学学生，化名）</td><td>音频03</td><td>最后悔的一件凑单品/如果重来怎么改</td></tr>
+          <tr><td>音频 D</td><td>小伍（四川师范大学学生，化名）</td><td>音频04</td><td>“假性理性”深访/金句/下次最想改的习惯</td></tr>
+          <tr><td>统一告知</td><td>非受访者</td><td>consent-notice.mp3</td><td>新闻采访与写作说明、匿名选项、知情同意</td></tr>
         </table>
       </div>
     </details>
+
+    <details class="fold">
+      <summary>采访前统一告知与伦理说明（录音留痕）</summary>
+      <div class="cite-row" style="margin:10px 0 14px">
+        <span class="cite-text">采访前统一告知录音：</span>
+        <audio controls preload="none" src="media/audio/consent-notice.mp3"></audio>
+      </div>
+      <p>“我们正在做新闻采访与写作课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
+      <p>露脸者：口头同意 + 书面/电子同意截图。匿名者：只录声音、用化名、不出现可识别信息，必要时变声。原始音视频与同意记录随光盘提交。</p>
+    </details>
+
     <details class="fold">
       <summary>事实核查与新闻规范</summary>
-      <p>① 统一写“100份有效样本”“样本中”“便利抽样”，不写“全国大学生普遍”；② 57%是样本后悔比例，不写“多数大学生都后悔”；③ 回归写“控制其他变量后显著相关”，不写“导致”；④ 国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报；⑤ 采访引语回访确认，匿名写“某大二女生”等；⑥ 快递面单与订单截图脱敏，不出现姓名、学校、手机号、地址。</p>
+      <p>① 统一写“100份有效样本”“样本中”“便利抽样”，不写“全国大学生普遍”；② 57%是样本后悔比例，不写“多数大学生都后悔”；③ 回归写“控制其他变量后显著相关”，不写“导致”；④ 国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报；⑤ 采访引语回访确认，受访者统一使用化名（小李、小蒋、小宗；小蒲、小兰、小孙、小伍），匿名身份统一表述为四川师范大学学生；⑥ 快递面单与订单截图脱敏，不出现姓名、学校、手机号、地址。</p>
     </details>
+
     <details class="fold">
       <summary>AI工具使用声明</summary>
       <p>本作品使用AI工具辅助选题讨论、提纲整理、代码调试、图表生成辅助与文字校对；新闻采访、拍摄录音、事实核查、引语确认、内容判断与最终作品由作者独立完成。未使用AI生成受访者、配音或虚构引语。问卷数据真实回收，二手数据均标注来源与口径。</p>
     </details>
+
     <details class="fold">
       <summary>数据支撑材料说明</summary>
-      <p>本新闻作品引用一份围绕2026双十一大学生购买决策的问卷调查（有效样本100份）作为数据支撑；该调查同时用于课程方法训练。新闻作品独立完成采访、写作、音视频制作与网页呈现，仅引用其问卷数据与统计结果，不将原课程报告作为新闻作品主体提交。</p>
+      <p>本新闻作品引用一份围绕2026双十一大学生购买决策的问卷调查（有效样本100份）作为数据支撑；该调查同时用于方法训练。新闻作品独立完成数据分析、采访、写作、音视频制作与网页呈现，仅引用其问卷数据与统计结果，不将原调查材料作为新闻作品主体提交。</p>
     </details>
   </section>
 
@@ -554,12 +557,11 @@
     <div class="ref-list">
       <p style="font-weight:800;color:#7a3f35;font-family:var(--font-cute)">参考文献与数据来源</p>
       <ul>
-        <li>国家统计局：《2026年1—11月份社会消费品零售总额增长1.0%》，https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966080.html</li>
-        <li>星图数据：《2026年双十一全网销售数据解读报告》（第三方监测，未经独立审计），https://www.syntun.com.cn/</li>
-        <li>京东11.11战报（平台自报，经中国证券网等报道），https://www.cnstock.com/</li>
-        <li>央视网：《【新思想引领新征程】推进数字中国建设 打造高质量发展新引擎》（2026年4月18日），https://tv.cctv.com/2026/04/18/VIDEHTiDhwrZ2VAm8VmYaLIN260418.shtml#1</li>
-        <li>本作品问卷、清洗结果与新闻版数据支撑材料：见“可视化数据”板块的下载说明。</li>
-        <li>交互数据看板：https://liuyu0824-rdb.github.io/double11-news/dashboard.html</li>
+        <li>国家统计局：《2026年1—11月份社会消费品零售总额增长1.0%》，<a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966080.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966080.html</a></li>
+        <li>国家统计局：《11月份经济运行总体平稳 向新向优态势明显》，<a href="https://www.stats.gov.cn/sj/xwfbh/fbhwd/202612/t20261215_1966084.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/xwfbh/fbhwd/202612/t20261215_1966084.html</a></li>
+        <li>星图数据：《2026年双十一全网销售数据解读报告》（第三方监测，未经独立审计），中国产业经济信息网转载：<a href="https://cinic.org.cn/zgzz/qy/1662031.html" target="_blank" rel="noopener">https://cinic.org.cn/zgzz/qy/1662031.html</a></li>
+        <li>京东11.11战报（平台自报数据，经上海证券报·中国证券网报道），<a href="https://www.cnstock.com/commonDetail/827559" target="_blank" rel="noopener">https://www.cnstock.com/commonDetail/827559</a></li>
+        <li>央视网：《【新思想引领新征程】推进数字中国建设 打造高质量发展新引擎》（2026年4月18日），<a href="https://tv.cctv.com/2026/04/18/VIDEHTiDhwrZ2VAm8VmYaLIN260418.shtml#1" target="_blank" rel="noopener">https://tv.cctv.com/2026/04/18/VIDEHTiDhwrZ2VAm8VmYaLIN260418.shtml#1</a></li>
       </ul>
     </div>
   </section>
@@ -584,15 +586,9 @@
 <script>
 (function(){
   var VIDEOS = [
-    {id:'video-1', title:'采访视频 01｜受访者A', desc:'主题：列清单/查价/为什么知道比价却不做（身份待填）', src:'media/video/interview-1.mp4'},
-    {id:'video-2', title:'采访视频 02｜受访者B', desc:'主题：凑单买了什么/闲置/账单后悔（身份待填）', src:'media/video/interview-2.mp4'},
-    {id:'video-3', title:'采访视频 03｜受访者C', desc:'主题：规则复杂/限时/AI工具/自评理性（身份待填）', src:'media/video/interview-3.mp4'}
-  ];
-  var AUDIOS = [
-    {id:'audio-1', title:'采访音频 01｜受访者A', desc:'为什么知道比价却不列清单/不查价', src:'media/audio/interview-1.mp3'},
-    {id:'audio-2', title:'采访音频 02｜受访者B', desc:'最近一次凑单买了什么、最后闲置了吗', src:'media/audio/interview-2.mp3'},
-    {id:'audio-3', title:'采访音频 03｜受访者C', desc:'最后悔的一件凑单品/如果重来怎么改', src:'media/audio/interview-3.mp3'},
-    {id:'audio-4', title:'采访音频 04｜匿名深访', desc:'自评理性与“假性理性”反差/下次最想改的习惯', src:'media/audio/interview-4.mp3'}
+    {id:'video-1', title:'采访视频 01｜小李', desc:'主题：列清单/查价/为什么知道比价却不做（四川师范大学学生，化名）', src:'media/video/interview-1.mp4'},
+    {id:'video-2', title:'采访视频 02｜小蒋', desc:'主题：凑单买了什么/闲置/账单后悔（四川师范大学学生，化名）', src:'media/video/interview-2.mp4'},
+    {id:'video-3', title:'采访视频 03｜小宗', desc:'主题：规则复杂/限时/AI工具/自评理性（四川师范大学学生，化名）', src:'media/video/interview-3.mp4'}
   ];
   var PHOTOS = [
     {src:'media/img/express-hall.jpg', cap:'校园快递中心中庭：货架编号201—206，工作人员分拣包裹｜作者摄'},
@@ -606,7 +602,6 @@
     {src:'media/img/order-tissue.jpg', cap:'受访者订单截图：抽纸16包，原价79.9元，实付18.91元（已脱敏）', order:true}
   ];
 
-  // 全局音频互斥
   document.addEventListener('play', function(e){
     if(e.target && e.target.tagName === 'AUDIO'){
       document.querySelectorAll('audio').forEach(function(a){
@@ -628,19 +623,6 @@
       el.addEventListener('error', function(){ el.style.display='none'; miss.hidden=false; });
     });
   }
-  function renderAudios(){
-    var html='';
-    AUDIOS.forEach(function(a,i){
-      html += '<div class="media-card" id="'+a.id+'"><div class="media-body"><h4>'+a.title+'<span class="stamp">语音 0'+(i+1)+'</span></h4><p>'+a.desc+'</p>';
-      html += '<audio controls preload="none" src="'+a.src+'"></audio></div>';
-      html += '<div class="missing" hidden>未找到音频<code>'+a.src+'</code>请上传到仓库 media/audio/ 后刷新。</div></div>';
-    });
-    document.getElementById('audioGrid').innerHTML = html;
-    document.querySelectorAll('#audioGrid audio').forEach(function(el){
-      var card = el.closest('.media-card'); var miss = card.querySelector('.missing');
-      el.addEventListener('error', function(){ el.style.display='none'; miss.hidden=false; });
-    });
-  }
   function renderPhotos(){
     var html='';
     PHOTOS.forEach(function(p){
@@ -655,9 +637,8 @@
       el.addEventListener('error', function(){ el.style.display='none'; miss.hidden=false; });
     });
   }
-  renderVideos(); renderAudios(); renderPhotos();
+  renderVideos(); renderPhotos();
 
-  // 灯箱
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImg');
   var lbCap = document.getElementById('lbCap');
@@ -679,7 +660,6 @@
     openLightbox(t.src, t.getAttribute('data-cap') || t.alt || '');
   });
 
-  // 按钮三态
   function playButtonState(el, after){
     if(el.classList.contains('is-pressing')) return;
     el.classList.add('is-pressing');
@@ -688,18 +668,31 @@
       if(typeof after === 'function') after();
     }, 520);
   }
-  function toggleMini(src, targetId){
+
+  function playAudioInline(btn, src, targetId){
     var box = document.querySelector('.mini-player[data-player-for="'+targetId+'"]');
-    if(!box) return;
+    if(!box){ showToast('未找到音频播放位置'); return; }
     var audio = box.querySelector('audio');
     if(!audio){
       box.innerHTML = '<audio controls preload="none" src="'+src+'"></audio>';
       audio = box.querySelector('audio');
-      audio.play().catch(function(){});
+      audio.addEventListener('ended', function(){
+        var labelEl = btn.querySelector('.plush-label');
+        if(labelEl) labelEl.textContent = '✅ 已听完';
+        btn.classList.add('is-played','audio-done');
+        showToast('音频已播放完毕');
+      });
+      audio.addEventListener('error', function(){
+        showToast('音频文件未找到，请检查路径');
+      });
+      audio.play().catch(function(){
+        showToast('请点击播放器播放键开始播放');
+      });
     }else{
       if(audio.paused) audio.play().catch(function(){}); else audio.pause();
     }
   }
+
   function flashTarget(sel, label){
     var target = document.querySelector(sel);
     if(!target) return;
@@ -719,7 +712,14 @@
       var label = btn.querySelector('.plush-label') ? btn.querySelector('.plush-label').textContent.trim() : '';
       if(toastMsg){ e.preventDefault(); playButtonState(btn, function(){ showToast(toastMsg); }); return; }
       if(dataHref){ e.preventDefault(); playButtonState(btn, function(){ setTimeout(function(){ window.location.href = dataHref; }, 180); }); return; }
-      if(targetSel){ e.preventDefault(); playButtonState(btn, function(){ if(audioSrc){ toggleMini(audioSrc, targetSel.replace('#','')); } flashTarget(targetSel, label); }); return; }
+      if(audioSrc){
+        e.preventDefault();
+        playButtonState(btn, function(){
+          playAudioInline(btn, audioSrc, targetSel ? targetSel.replace('#','') : '');
+        });
+        return;
+      }
+      if(targetSel){ e.preventDefault(); playButtonState(btn, function(){ flashTarget(targetSel, label); }); return; }
       if(href && href.charAt(0) === '#'){ e.preventDefault(); playButtonState(btn, function(){ flashTarget(href, label); }); }
     });
   });
