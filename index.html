@@ -70,7 +70,6 @@
   .hero-art .fallback{padding:32px;text-align:center;font-family:var(--font-cute);color:#a45a45;position:relative;z-index:1}
   .hero-art .tape{position:absolute;top:2px;left:-16px;z-index:5;padding:6px 16px;background:#fffaf3;font-family:var(--font-cute);font-size:12px;color:var(--red);font-weight:800;transform:rotate(-6deg);border:2px dashed #f7b8b0;border-radius:6px}
 
-  /* 毛毡按钮 */
   .hero-links{display:flex;gap:14px;flex-wrap:wrap}
   .plush-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:9px;
     padding:9px 18px 9px 10px;border-radius:20px;font-family:var(--font-cute);font-size:14px;font-weight:900;color:#6a3a2f;
@@ -93,7 +92,6 @@
   .plush-btn.small::after{inset:3px;border-radius:11px}
   .plush-btn.small .felt-icon{width:34px;height:34px}
 
-  /* 板块标题按键 */
   .nav{position:sticky;top:0;z-index:30;background:rgba(255,247,238,.95);backdrop-filter:blur(12px);
     box-shadow:0 8px 0 #fffaf3,0 14px 0 rgba(247,200,187,.55),0 18px 24px rgba(146,95,70,.08)}
   .nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:11px 20px}
@@ -110,7 +108,6 @@
   .sec-key svg{width:30px;height:30px;display:block;filter:drop-shadow(0 3px 3px rgba(146,95,70,.2))}
   .section .desc{font-family:var(--font-ui);color:var(--muted);font-size:14px;margin:0 0 24px}
 
-  /* 毛绒卡片 */
   .lead,.article,.media-card,.photo,.card{position:relative;isolation:isolate;background:transparent;border:none}
   .lead::before,.article::before,.media-card::before,.photo::before,.card::before{content:"";position:absolute;z-index:-1;background:var(--noise),#fffdf8;filter:url(#fluffy)}
   .lead::after,.article::after,.media-card::after,.photo::after,.card::after{content:"";position:absolute;inset:0;border:2px dashed #e8bca5;pointer-events:none;z-index:4;
@@ -242,7 +239,6 @@
     <linearGradient id="greenFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe7c6"/><stop offset="1" stop-color="#8fb48a"/></linearGradient>
     <linearGradient id="blueFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e8ff"/><stop offset="1" stop-color="#91b4e6"/></linearGradient>
 
-    <!-- 小动物 -->
     <symbol id="felt-bunny" viewBox="0 0 80 80">
       <g filter="url(#felt3d)">
         <ellipse cx="30" cy="24" rx="9" ry="19" fill="url(#creamFelt)" stroke="#fff" stroke-width="2"/>
@@ -317,7 +313,6 @@
       </g>
     </symbol>
 
-    <!-- 板块文本按键 -->
     <symbol id="key-book" viewBox="0 0 80 80">
       <g filter="url(#felt3d)">
         <rect x="14" y="18" width="52" height="44" rx="8" fill="url(#pinkFelt)" stroke="#fff" stroke-width="2.5"/>
@@ -488,7 +483,7 @@
 
   <section id="interview" class="section reveal">
     <h2><span class="sec-key"><svg><use href="#key-mic"/></svg></span>人物采访 · 开箱</h2>
-    <p class="desc">3段视频 + 4段音频。上方小动物按钮点击后会滚动到这里，并高亮对应毛毡卡片。</p>
+    <p class="desc">3段视频 + 4段采访音频 + 1段统一告知录音。上方小动物按钮点击后会滚动到这里，并高亮对应毛毡卡片。</p>
 
     <details class="fold" open>
       <summary>采访提纲与提问逻辑（对应问卷 Q1—Q11）</summary>
@@ -503,9 +498,12 @@
 
     <details class="fold">
       <summary>采访前统一告知与伦理说明（录音留痕）</summary>
-      <p>“我们是在做一门课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
+      <div class="cite-row" style="margin:10px 0 14px">
+        <span class="cite-text">采访前统一告知录音：</span>
+        <audio controls preload="none" src="media/audio/consent-notice.mp3"></audio>
+      </div>
+      <p>“我们正在做新闻采访与写作课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
       <p>露脸者：口头同意 + 书面/电子同意截图。匿名者：只录声音、用化名、不出现可识别信息，必要时变声。原始音视频与同意记录随光盘提交。</p>
-      <p><strong>提醒：</strong>采访录音里若直接说了另一门课程名，新闻作品提交时可在剪辑片头用字幕统一为“大学生双十一消费调查”，或保留原声但在文字说明里注明“同一组真实采访素材同时用于课程实践，新闻作品独立剪辑、写作与呈现”。</p>
     </details>
 
     <div class="grid3" id="videoGrid"></div>
@@ -514,7 +512,7 @@
 
   <section id="photos" class="section reveal">
     <h2><span class="sec-key"><svg><use href="#key-camera"/></svg></span>现场影像 · 包裹与取件</h2>
-    <p class="desc">快递站、包裹货架、校园电动车与抽纸订单截图。点击图片可放大查看。</p>
+    <p class="desc">快递站、包裹货架、校园电动车、到货日用品与抽纸订单截图。点击图片可放大查看。</p>
     <div class="photo-grid" id="photoGrid"></div>
   </section>
 
@@ -554,7 +552,7 @@
     </div>
 
     <div class="boundary">
-      边界：便利抽样、IP以四川/成都为主；大二80人、女生79人；有效N=100刚过门槛；全部为自报横断面单选，不能作因果推断；理性指数为探索性合成指标（Cronbach α=0.243），仅用于分组与交叉，不作个体诊断。国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报，口径不同仅作互证。
+      边界：便利抽样、IP以四川/成都为主；大二80人、女生79人；有效N=100；全部为自报横断面单选，不能作因果推断；理性指数为探索性合成指标（Cronbach α=0.243），仅用于分组与交叉，不作个体诊断。国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报，口径不同仅作互证。
     </div>
   </section>
 
@@ -626,6 +624,7 @@
           <tr><td>B</td><td>某大三男生（待填）</td><td>视频02、音频02</td><td>凑单买了什么/闲置/账单后悔</td></tr>
           <tr><td>C</td><td>某消费心理教师或学生（待填）</td><td>视频03、音频03</td><td>规则复杂/限时/AI工具/自评理性</td></tr>
           <tr><td>D</td><td>匿名音频（待填）</td><td>音频04</td><td>“假性理性”深访/金句/下次最想改的习惯</td></tr>
+          <tr><td>E</td><td>统一告知（非受访者）</td><td>consent-notice.mp3</td><td>新闻采访与写作课程说明、匿名选项、知情同意</td></tr>
         </table>
       </div>
     </details>
@@ -675,6 +674,7 @@
     {src:'media/img/campus-scooter-1.jpg', cap:'校园电瓶车停放处：取件、搬货的日常交通工具｜作者摄'},
     {src:'media/img/campus-scooter-2.jpg', cap:'教学楼前的电动车与步行学生｜作者摄'},
     {src:'media/img/campus-scooter-3.jpg', cap:'校园道路上的共享单车与电动车｜作者摄'},
+    {src:'media/img/daily-goods.jpg', cap:'双十一购买的日用消耗品到货实物｜受访者供图/作者摄（已脱敏）'},
     {src:'media/img/order-tissue.jpg', cap:'受访者订单截图：抽纸16包，原价79.9元，实付18.91元（已脱敏）', order:true}
   ];
 
