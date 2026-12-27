@@ -161,9 +161,6 @@
   .wx-shots img{width:100%;display:block;border-radius:14px;margin:0 0 12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
   .wx-placeholder{padding:24px 14px;text-align:center;font-size:12px;color:#9a7a6a;line-height:1.8}
   .wx-placeholder code{display:block;margin-top:6px;color:#b06a55;word-break:break-all}
-  .wx-qr{border:2px dashed #efb9a8;border-radius:16px;padding:12px;text-align:center;margin-top:14px;background:#fffaf3}
-  .wx-qr .qr-box{width:120px;height:120px;margin:0 auto 8px;border-radius:14px;background:repeating-conic-gradient(#6d4a3d 0 25%,transparent 0 50%) 0 0/16px 16px,#fffaf3;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#7a5a4a}
-  .wx-qr small{font-size:11px;color:var(--muted)}
 
   .table-wrap{overflow-x:auto;border-radius:22px;margin:22px 0;background:var(--noise),#fffdf8;border:3px solid #fffaf3;box-shadow:0 0 0 5px rgba(247,200,187,.32),0 8px 0 rgba(224,170,145,.25)}
   table.macro{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
@@ -202,7 +199,6 @@
   .consent-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fffaf3;border:2px solid #ffd98a;font-family:var(--font-cute);font-size:13px;font-weight:800;color:#8a5a1f;box-shadow:0 4px 0 #f0c878}
   .consent-audio-box audio{width:100%;max-width:420px}
   .consent-tip{margin:0;font-size:12px;color:#9a7a55}
-  .wx-qr .qr-img{width:140px;height:140px;margin:0 auto 8px;display:block;border-radius:14px;border:4px solid #fff;background:#fff;object-fit:contain;box-shadow:0 6px 16px rgba(146,95,70,.18)}
 
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.wx-layout{grid-template-columns:1fr;gap:36px}.fur-edge{display:none}}
   @media(max-width:860px){.grid3,.grid2,.photo-grid,.file-list{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.article{padding:24px 20px}}
@@ -458,7 +454,7 @@
 
   <section id="wechat" class="section reveal">
     <h2><span class="sec-key"><svg><use href="#key-mail"/></svg></span>公众号发布版 · 截图观看</h2>
-    <p class="desc">公众号文章不能直接嵌入网页。这里用 375px 毛毡手机框展示公众号截图；发布后把截图上传到 <code>media/img/wechat-preview-1.jpg</code> 等，二维码放 <code>media/img/wechat-qr.jpg</code>。</p>
+    <p class="desc">公众号文章不能直接嵌入网页。这里用 375px 毛毡手机框展示公众号截图；发布后把截图上传到 <code>media/img/wechat-preview-1.jpg</code> 等即可。</p>
 
     <div class="wx-layout">
       <div class="phone-shell">
@@ -474,7 +470,7 @@
 
       <div>
         <div class="article" style="margin-top:0">
-          <h3>发布入口与二维码</h3>
+          <h3>发布入口</h3>
           <p style="font-size:14px;color:#5b4036">公众号完整版包含5张自绘静态图、图注与参考文献；本网站作为其多媒体延伸，提供采访音视频、现场影像与交互看板。</p>
           <p style="margin:12px 0;display:flex;gap:14px;flex-wrap:wrap">
             <!-- 发布后请把 href 替换为公众号正式推送链接：https://mp.weixin.qq.com/s/xxxx -->
@@ -484,11 +480,6 @@
               <span class="spark">✨</span>
             </a>
           </p>
-          <div class="wx-qr">
-            <img src="media/img/wechat-qr.jpg" alt="公众号文章二维码" class="qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="qr-box" style="display:none">二维码占位<br>上传 wechat-qr.jpg</div>
-            <small>扫码或长按识别二维码，阅读公众号完整版。公众号正文外链受限时，请把本专题页放进“阅读原文”。</small>
-          </div>
         </div>
 
         <details class="fold" open>
