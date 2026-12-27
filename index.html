@@ -195,6 +195,15 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
   .reveal.show{opacity:1;transform:none}
 
+  .privacy-note{display:inline-block;margin-left:4px;padding:2px 10px;border-radius:999px;background:#fff5dc;color:#9a6b1f;font-size:12px;font-weight:700;border:1px dashed #e6c37a}
+  details.fold.consent-highlight{border:3px solid #ffe4ac;background:var(--noise),linear-gradient(135deg,#fffdf5,#fff5dc);box-shadow:0 0 0 6px rgba(255,228,172,.5),0 0 0 9px #fffaf3,0 8px 0 rgba(224,170,145,.25)}
+  details.fold.consent-highlight summary{color:#8a5a1f}
+  .consent-audio-box{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0;padding:18px;border-radius:20px;background:linear-gradient(135deg,#fff9e8,#ffecc8);border:2px dashed #e6c37a;box-shadow:inset 0 2px 8px rgba(255,255,255,.7)}
+  .consent-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fffaf3;border:2px solid #ffd98a;font-family:var(--font-cute);font-size:13px;font-weight:800;color:#8a5a1f;box-shadow:0 4px 0 #f0c878}
+  .consent-audio-box audio{width:100%;max-width:420px}
+  .consent-tip{margin:0;font-size:12px;color:#9a7a55}
+  .wx-qr .qr-img{width:140px;height:140px;margin:0 auto 8px;display:block;border-radius:14px;border:4px solid #fff;background:#fff;object-fit:contain;box-shadow:0 6px 16px rgba(146,95,70,.18)}
+
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.wx-layout{grid-template-columns:1fr;gap:36px}.fur-edge{display:none}}
   @media(max-width:860px){.grid3,.grid2,.photo-grid,.file-list{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.article{padding:24px 20px}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -306,8 +315,8 @@
       <p>更值得看的是自我标签与行为测量的背离：自评“理性型”20人中，6人客观理性指数低于中位数，占30.0%，构成“假性理性”；自评“冲动型”14人中，8人理性指数不低于中位数，占57.1%。理性不是贴标签，得看有没有预算前置、查价动作和冷静期。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：为什么知道比价却不列清单？</span>
-        <a class="plush-btn small" href="#audio-1" data-target="#audio-1" data-audio="media/audio/interview-1.mp3"><span class="felt-icon"><svg><use href="#felt-bunny"/></svg></span><span class="plush-label">听小蒲音频01</span><span class="spark">✨</span></a>
-        <a class="plush-btn small" href="#video-1" data-target="#video-1"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看小李视频01</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-1" data-target="#audio-1" data-audio="media/audio/interview-1.mp3"><span class="felt-icon"><svg><use href="#felt-bunny"/></svg></span><span class="plush-label">听小P音频01</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#video-1" data-target="#video-1"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看小L视频01</span><span class="spark">✨</span></a>
         <span class="mini-player" data-player-for="audio-1"></span>
       </div>
     </article>
@@ -318,8 +327,8 @@
       <p>Q10矩阵中，“满减规则越复杂，我越容易放弃计算、直接按推荐买”均值3.32，居前列。宏观侧，星图报告称“满减凑单大幅退场、官方直降”，但微观个体仍保留规则疲劳和行为惯性。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：最近一次凑单买了什么、最后闲置了吗？</span>
-        <a class="plush-btn small" href="#video-2" data-target="#video-2"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看小蒋开箱02</span><span class="spark">✨</span></a>
-        <a class="plush-btn small" href="#audio-2" data-target="#audio-2" data-audio="media/audio/interview-2.mp3"><span class="felt-icon"><svg><use href="#felt-cat"/></svg></span><span class="plush-label">听小兰音频02</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#video-2" data-target="#video-2"><span class="felt-icon"><svg><use href="#felt-bear"/></svg></span><span class="plush-label">看小Z开箱02</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-2" data-target="#audio-2" data-audio="media/audio/interview-2.mp3"><span class="felt-icon"><svg><use href="#felt-cat"/></svg></span><span class="plush-label">听小S音频02</span><span class="spark">✨</span></a>
         <span class="mini-player" data-player-for="audio-2"></span>
       </div>
     </article>
@@ -329,8 +338,8 @@
       <p>购后“经常/偶尔后悔、觉得花超了”合计57.0%。单变量看，查价频率与后悔呈正向关联（r=0.226，p=0.024），按编码方向是“越不查价、越不后悔”，与常识相反。但多元回归控制凑单后，查价不再显著（b=0.045，p=0.628），规则复杂放弃也不显著（b=-0.030，p=0.734），只有凑单频率显著（b=0.497，p&lt;0.001）：越不为凑单买不需要的东西，越少后悔。查价只是表面背锅，凑单才是后悔的主要驱动。横断面数据不能判定因果，但机制方向清楚。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：最后悔的一件凑单品是什么？如果重来怎么改？</span>
-        <a class="plush-btn small" href="#audio-3" data-target="#audio-3" data-audio="media/audio/interview-3.mp3"><span class="felt-icon"><svg><use href="#felt-fox"/></svg></span><span class="plush-label">听小孙音频03</span><span class="spark">✨</span></a>
-        <a class="plush-btn small" href="#audio-4" data-target="#audio-4" data-audio="media/audio/interview-4.mp3"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">听小伍音频04</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-3" data-target="#audio-3" data-audio="media/audio/interview-3.mp3"><span class="felt-icon"><svg><use href="#felt-fox"/></svg></span><span class="plush-label">听小W音频03</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#audio-4" data-target="#audio-4" data-audio="media/audio/interview-4.mp3"><span class="felt-icon"><svg><use href="#felt-panda"/></svg></span><span class="plush-label">听小H音频04</span><span class="spark">✨</span></a>
         <span class="mini-player" data-player-for="audio-3"></span>
         <span class="mini-player" data-player-for="audio-4"></span>
       </div>
@@ -342,7 +351,7 @@
       <p>语义主题对照也显示：问卷语料在比价核验、凑单满减、AI工具三维各命中6次；公开报告语料集中于凑单满减（5）与AI工具（3），比价核验为0。宏观叙事已转向“规则退场与AI热点”，微观个体仍以比价核验应对大促。</p>
       <div class="cite-row">
         <span class="cite-text">采访对应：你用过AI算划不划算吗？信吗？</span>
-        <a class="plush-btn small" href="#video-3" data-target="#video-3"><span class="felt-icon"><svg><use href="#felt-koala"/></svg></span><span class="plush-label">看小宗视频03</span><span class="spark">✨</span></a>
+        <a class="plush-btn small" href="#video-3" data-target="#video-3"><span class="felt-icon"><svg><use href="#felt-koala"/></svg></span><span class="plush-label">看小J视频03</span><span class="spark">✨</span></a>
       </div>
     </article>
 
@@ -354,24 +363,14 @@
 
   <section id="interview" class="section reveal">
     <h2><span class="sec-key"><svg><use href="#key-mic"/></svg></span>人物采访 · 开箱</h2>
-    <p class="desc">3段采访视频 + 1段统一告知录音。采访音频不再在本板块重复展示，统一在上方文本对应位置原地播放。</p>
+    <p class="desc">3段采访视频 + 1段统一告知录音。采访音频不再在本板块重复展示，统一在上方文本对应位置原地播放。<span class="privacy-note">🔒 为保护隐私，所有视频与文件均做了脱敏处理（化名、画面与音频处理、面单及订单信息遮挡）。</span></p>
 
-    <details class="fold" open>
-      <summary>采访提纲与提问逻辑（对应问卷 Q1—Q11）</summary>
-      <p><strong>暖场：</strong>年级、专业、平时网购频率；最近一次双十一买了什么。</p>
-      <p><strong>购买前准备与比价（Q1/Q2）：</strong>会列清单/定预算吗？会查前1—3个月价格吗？有没有查完发现没便宜多少？</p>
-      <p><strong>凑单与囤货（Q4/Q5/Q8）：</strong>为凑满减买过不需要的吗？最近一次买的是什么、用完没？看账单后悔吗？</p>
-      <p><strong>下单触发与信息甄别（Q3/Q6/Q10）：</strong>真实需求还是满减/限时/主播带动？看历史价、跨平台还是主播最低价？信“全网最低”吗？</p>
-      <p><strong>AI工具（Q7）：</strong>用过豆包/Kimi/淘宝问问算划算吗？准吗？不用是没听过、不会用还是没必要？</p>
-      <p><strong>自评与假性理性（Q11/Q8）：</strong>你觉得自己冲动/混合/理性？理性主要做到哪一点？有没有没算清就下单？理性分1—10打几分？</p>
-      <p><strong>收尾：</strong>下次最想改掉什么习惯？最希望平台/工具帮什么？想对“凑单上头”的自己说什么？</p>
-    </details>
-
-    <details class="fold" id="consent">
-      <summary>采访前统一告知与伦理说明（录音留痕）</summary>
-      <div class="cite-row" style="margin:10px 0 14px">
-        <span class="cite-text">采访前统一告知录音：</span>
+    <details class="fold consent-highlight" id="consent" open>
+      <summary>🎙️ 采访前统一告知与伦理说明（录音留痕 · 点击收听）</summary>
+      <div class="consent-audio-box">
+        <span class="consent-badge">🔊 采访前统一告知录音</span>
         <audio controls preload="none" src="media/audio/consent-notice.mp3"></audio>
+        <p class="consent-tip">点击播放键收听采访前统一告知录音（伦理留痕）</p>
       </div>
       <p>“我们正在做新闻采访与写作课程的期末融合作品，主题是大学生双十一消费。采访会用于课程展示和独立采访网站，可能放你的视频或音频。你可以选择露脸，也可以只留声音、用化名。不愿意回答的问题可以直接跳过。可以开始吗？”</p>
       <p>露脸者：口头同意 + 书面/电子同意截图。匿名者：只录声音、用化名、不出现可识别信息，必要时变声。原始音视频与同意记录随光盘提交。</p>
@@ -414,7 +413,7 @@
       </table>
     </div>
 
-    <p class="desc" style="margin-top:22px">下面这些数据文件与可视化网站使用的数据完全一致，如果你已经下载过，可不必重复下载。这里先展开说明，需要再点下载。</p>
+    <p class="desc" style="margin-top:22px">下面这些数据文件与可视化网站使用的数据完全一致，如果你已经下载过，可不必重复下载。这里先展开说明，需要再点下载。<span class="privacy-note">🔒 为保护隐私，所有视频与文件均做了脱敏处理。</span></p>
     <div class="file-list">
       <details class="file-item">
         <summary>原始问卷源数据 raw.xlsx</summary>
@@ -450,17 +449,6 @@
           </div>
         </div>
       </details>
-
-      <details class="file-item">
-        <summary>样本清洗与核验说明 clean_log.html</summary>
-        <div class="file-body">
-          <p>记录原始122份、剔除22份矩阵直线、有效100份、有效率82.0%的清洗口径。</p>
-          <p>如果仓库里没有这个文件，此下载会404，可先不传。</p>
-          <div class="btn-row">
-            <a class="mini-btn" href="data/clean_log.html" download>下载 clean_log.html</a>
-          </div>
-        </div>
-      </details>
     </div>
 
     <div class="boundary">
@@ -477,16 +465,9 @@
         <div class="phone-screen">
           <div class="wx-top"><span>公众号截图预览</span><b>理性比价，败给凑单</b></div>
           <div class="wx-shots" id="wxShots">
-            <img src="media/img/wechat-preview-1.jpg" alt="公众号推文截图1" class="zoomable" onerror="this.style.display='none'; document.getElementById('wxPlaceholder').style.display='block';">
+            <img src="media/img/wechat-preview-1.jpg" alt="公众号推文截图1" class="zoomable" onerror="this.style.display='none';">
             <img src="media/img/wechat-preview-2.jpg" alt="公众号推文截图2" class="zoomable" onerror="this.style.display='none';">
             <img src="media/img/wechat-preview-3.jpg" alt="公众号推文截图3" class="zoomable" onerror="this.style.display='none';">
-            <div class="wx-placeholder" id="wxPlaceholder">
-              尚未上传公众号截图。<br>把公众号长图切成3—4张，命名为：<br>
-              <code>media/img/wechat-preview-1.jpg</code>
-              <code>media/img/wechat-preview-2.jpg</code>
-              <code>media/img/wechat-preview-3.jpg</code>
-              上传后刷新即可在此手机框内查看，点图可放大。
-            </div>
           </div>
         </div>
       </div>
@@ -504,8 +485,9 @@
             </a>
           </p>
           <div class="wx-qr">
-            <div class="qr-box">二维码占位<br>上传 wechat-qr.jpg</div>
-            <small>把公众号文章二维码保存为 <code>media/img/wechat-qr.jpg</code>，或直接用公众号后台二维码替换此处占位。公众号正文外链受限时，请把本专题页放进“阅读原文”。</small>
+            <img src="media/img/wechat-qr.jpg" alt="公众号文章二维码" class="qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="qr-box" style="display:none">二维码占位<br>上传 wechat-qr.jpg</div>
+            <small>扫码或长按识别二维码，阅读公众号完整版。公众号正文外链受限时，请把本专题页放进“阅读原文”。</small>
           </div>
         </div>
 
@@ -527,20 +509,20 @@
       <div class="table-wrap" style="margin-top:8px">
         <table class="macro">
           <tr><th>编号/素材</th><th>化名与匿名身份</th><th>素材</th><th>对应主题</th></tr>
-          <tr><td>视频 A</td><td>小李（四川师范大学学生，化名）</td><td>视频01</td><td>列清单/查价/为什么知道比价却不做</td></tr>
-          <tr><td>视频 B</td><td>小蒋（四川师范大学学生，化名）</td><td>视频02</td><td>凑单买了什么/闲置/账单后悔</td></tr>
-          <tr><td>视频 C</td><td>小宗（四川师范大学学生，化名）</td><td>视频03</td><td>规则复杂/限时/AI工具/自评理性</td></tr>
-          <tr><td>音频 A</td><td>小蒲（四川师范大学学生，化名）</td><td>音频01</td><td>为什么知道比价却不列清单/不查价</td></tr>
-          <tr><td>音频 B</td><td>小兰（四川师范大学学生，化名）</td><td>音频02</td><td>最近一次凑单买了什么、最后闲置了吗</td></tr>
-          <tr><td>音频 C</td><td>小孙（四川师范大学学生，化名）</td><td>音频03</td><td>最后悔的一件凑单品/如果重来怎么改</td></tr>
-          <tr><td>音频 D</td><td>小伍（四川师范大学学生，化名）</td><td>音频04</td><td>“假性理性”深访/金句/下次最想改的习惯</td></tr>
+          <tr><td>视频 A</td><td>小L（四川师范大学学生，化名）</td><td>视频01</td><td>列清单/查价/为什么知道比价却不做</td></tr>
+          <tr><td>视频 B</td><td>小Z（四川师范大学学生，化名）</td><td>视频02</td><td>凑单买了什么/闲置/账单后悔</td></tr>
+          <tr><td>视频 C</td><td>小J（四川师范大学学生，化名）</td><td>视频03</td><td>规则复杂/限时/AI工具/自评理性</td></tr>
+          <tr><td>音频 A</td><td>小P（四川师范大学学生，化名）</td><td>音频01</td><td>为什么知道比价却不列清单/不查价</td></tr>
+          <tr><td>音频 B</td><td>小S（四川师范大学学生，化名）</td><td>音频02</td><td>最近一次凑单买了什么、最后闲置了吗</td></tr>
+          <tr><td>音频 C</td><td>小W（四川师范大学学生，化名）</td><td>音频03</td><td>最后悔的一件凑单品/如果重来怎么改</td></tr>
+          <tr><td>音频 D</td><td>小H（四川师范大学学生，化名）</td><td>音频04</td><td>“假性理性”深访/金句/下次最想改的习惯</td></tr>
           <tr><td>统一告知</td><td>非受访者</td><td>consent-notice.mp3</td><td>新闻采访与写作课程说明、匿名选项、知情同意</td></tr>
         </table>
       </div>
     </details>
     <details class="fold">
       <summary>事实核查与新闻规范</summary>
-      <p>① 统一写“100份有效样本”“样本中”“便利抽样”，不写“全国大学生普遍”；② 57%是样本后悔比例，不写“多数大学生都后悔”；③ 回归写“控制其他变量后显著相关”，不写“导致”；④ 国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报；⑤ 采访引语回访确认，受访者统一使用化名（小李、小蒋、小宗；小蒲、小兰、小孙、小伍），匿名身份统一表述为四川师范大学学生；⑥ 快递面单与订单截图脱敏，不出现姓名、学校、手机号、地址。</p>
+      <p>① 统一写“100份有效样本”“样本中”“便利抽样”，不写“全国大学生普遍”；② 57%是样本后悔比例，不写“多数大学生都后悔”；③ 回归写“控制其他变量后显著相关”，不写“导致”；④ 国家统计局为官方一手，星图/网经社为第三方监测，京东战报为平台自报；⑤ 采访引语回访确认，受访者统一使用化名（小L、小Z、小J；小P、小S、小W、小H），匿名身份统一表述为四川师范大学学生；⑥ 快递面单与订单截图脱敏，不出现姓名、学校、手机号、地址。</p>
     </details>
     <details class="fold">
       <summary>AI工具使用声明</summary>
@@ -593,9 +575,9 @@
 <script>
 (function(){
   var VIDEOS = [
-    {id:'video-1', title:'采访视频 01｜小李', desc:'主题：列清单/查价/为什么知道比价却不做（四川师范大学学生，化名）', src:'media/video/interview-1.mp4'},
-    {id:'video-2', title:'采访视频 02｜小蒋', desc:'主题：凑单买了什么/闲置/账单后悔（四川师范大学学生，化名）', src:'media/video/interview-2.mp4'},
-    {id:'video-3', title:'采访视频 03｜小宗', desc:'主题：规则复杂/限时/AI工具/自评理性（四川师范大学学生，化名）', src:'media/video/interview-3.mp4'}
+    {id:'video-1', title:'采访视频 01｜小L', desc:'主题：列清单/查价/为什么知道比价却不做（四川师范大学学生，化名）', src:'media/video/interview-1.mp4', back:'#sec2', icon:'#felt-bunny'},
+    {id:'video-2', title:'采访视频 02｜小Z', desc:'主题：凑单买了什么/闲置/账单后悔（四川师范大学学生，化名）', src:'media/video/interview-2.mp4', back:'#sec3', icon:'#felt-bear'},
+    {id:'video-3', title:'采访视频 03｜小J', desc:'主题：规则复杂/限时/AI工具/自评理性（四川师范大学学生，化名）', src:'media/video/interview-3.mp4', back:'#sec5', icon:'#felt-cat'}
   ];
   var PHOTOS = [
     {src:'media/img/express-hall.jpg', cap:'校园快递中心中庭：货架编号201—206，工作人员分拣包裹｜作者摄'},
@@ -603,10 +585,10 @@
     {src:'media/img/express-sf-jd.jpg', cap:'顺丰与京东快递点，双十一后仍在吞吐包裹｜作者摄'},
     {src:'media/img/express-taobao.jpg', cap:'淘宝驿站红色货架25—28、39—40｜作者摄'},
     {src:'media/img/campus-scooter-1.jpg', cap:'校园电瓶车停放处：取件、搬货的日常交通工具｜作者摄'},
-    {src:'media/img/campus-scooter-2.jpg', cap:'教学楼前的电动车与步行学生｜作者摄'},
+    {src:'media/img/campus-scooter-2.jpg', cap:'游泳池快递站下方道路的电动车｜作者摄'},
     {src:'media/img/campus-scooter-3.jpg', cap:'校园道路上的共享单车与电动车｜作者摄'},
     {src:'media/img/daily-goods.jpg', cap:'双十一购买的日用消耗品到货实物｜受访者供图/作者摄（已脱敏）'},
-    {src:'media/img/order-tissue.jpg', cap:'受访者订单截图：抽纸16包，原价79.9元，实付18.91元（已脱敏）', order:true}
+    {src:'media/img/order-tissue.jpg', cap:'受访者订单截图：抽纸16包，实付18.91元（已脱敏）', order:true}
   ];
 
   document.addEventListener('play', function(e){
@@ -621,7 +603,8 @@
     var html='';
     VIDEOS.forEach(function(v,i){
       html += '<div class="media-card" id="'+v.id+'"><video controls playsinline preload="metadata" src="'+v.src+'"></video>';
-      html += '<div class="media-body"><h4>'+v.title+'<span class="stamp">开箱 0'+(i+1)+'</span></h4><p>'+v.desc+'</p></div>';
+      html += '<div class="media-body"><h4>'+v.title+'<span class="stamp">开箱 0'+(i+1)+'</span></h4><p>'+v.desc+'</p>';
+      html += '<p style="margin:10px 0 0"><a class="plush-btn small" href="'+v.back+'" data-target="'+v.back+'"><span class="felt-icon"><svg><use href="'+v.icon+'"/></svg></span><span class="plush-label">回到对应阅读</span></a></p></div>';
       html += '<div class="missing" hidden>未找到视频<code>'+v.src+'</code>请上传到仓库 media/video/ 后刷新。</div></div>';
     });
     document.getElementById('videoGrid').innerHTML = html;
